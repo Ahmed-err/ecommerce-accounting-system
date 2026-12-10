@@ -132,7 +132,7 @@ export default function MobileMenu() {
             </div>
             {!session ? (
               <div className="border-t border-border p-4">
-                <Link href="/login" onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+                <Link href="/login" prefetch={false} onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
                   {t.login}
                 </Link>
               </div>

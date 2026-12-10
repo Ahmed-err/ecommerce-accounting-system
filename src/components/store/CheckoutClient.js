@@ -1135,6 +1135,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
               {t.haveAccount}{" "}
               <Link
                 href="/login"
+                prefetch={false}
                 className="font-semibold text-accent-text hover:underline dark:text-amber-400"
               >
                 {t.loginInstead}

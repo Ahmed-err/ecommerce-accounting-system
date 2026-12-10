@@ -150,7 +150,9 @@ export default function HeaderActions() {
       {session ? (
         <AccountMenu session={session} t={t} />
       ) : (
-        <Link href="/login" className={cn(buttonVariants({ size: "sm" }), "hidden h-10 gap-2 whitespace-nowrap px-4 lg:inline-flex")}>
+        // No prefetch: this link sits on every store page, and each prefetch ran the proxy and
+        // rendered /login on the server, costing Vercel Active CPU on every page view.
+        <Link href="/login" prefetch={false} className={cn(buttonVariants({ size: "sm" }), "hidden h-10 gap-2 whitespace-nowrap px-4 lg:inline-flex")}>
           <User className="size-4" aria-hidden="true" />
           {t.login}
         </Link>

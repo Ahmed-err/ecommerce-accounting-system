@@ -74,7 +74,7 @@ export default function RegisterPage() {
       below={
         <p className="text-muted-foreground">
           {t.alreadyHaveAccount}{" "}
-          <Link href="/login" className="font-semibold text-accent-text hover:underline dark:text-amber-400">
+          <Link href="/login" prefetch={false} className="font-semibold text-accent-text hover:underline dark:text-amber-400">
             {t.login}
           </Link>
         </p>

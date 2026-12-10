@@ -14,6 +14,7 @@
 import { PrismaClient } from "@prisma/client";
 import { Pool } from "pg";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { attachDatabasePool } from "@vercel/functions";
 import { MODEL_TAGS, invalidateTags } from "@/lib/cache-tags";
 import { createWriteTracker } from "@/lib/db-write-tracking";
 
@@ -45,7 +46,20 @@ const connectionString = resolveConnectionString();
 const pool = new Pool({
   connectionString,
   connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS || 15000),
+  // Vercel Fluid keeps an instance alive between requests and freezes it when idle; Neon also
+  // drops idle sockets. Pooled connections left open across that pause come back dead
+  // ("Connection terminated unexpectedly"), so close idle ones quickly and keep few per instance.
+  max: Number(process.env.DB_POOL_MAX || 5),
+  idleTimeoutMillis: Number(process.env.DB_IDLE_TIMEOUT_MS || 5000),
+  keepAlive: true,
 });
+// A connection that dies while idle emits "error" on the pool; without a listener Node crashes.
+pool.on("error", (error) => {
+  console.warn("[DB_POOL_IDLE_ERROR]", error?.message);
+});
+// Lets Vercel close idle clients before it suspends the function, so the next request opens a
+// fresh connection instead of reusing a dead one.
+attachDatabasePool(pool);
 const adapter = new PrismaPg(pool);
 
 // In production: always create a new PrismaClient
