@@ -48,14 +48,14 @@ export default function ResetPasswordForm({ email, token, linkValid }) {
     body = (
       <div className="space-y-5 text-center">
         <AuthAlert tone="success">{t.authResetDone}</AuthAlert>
-        <Link href="/login" className={linkCls}>{t.login}</Link>
+        <Link href="/login" prefetch={false} className={linkCls}>{t.login}</Link>
       </div>
     );
   } else if (expired) {
     body = (
       <div className="space-y-5 text-center">
         <AuthAlert>{t.authErr_token_invalid}</AuthAlert>
-        <Link href="/forgot-password" className={linkCls}>{t.authRequestNewLink}</Link>
+        <Link href="/forgot-password" prefetch={false} className={linkCls}>{t.authRequestNewLink}</Link>
       </div>
     );
   } else {

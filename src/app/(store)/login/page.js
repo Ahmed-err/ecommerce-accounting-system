@@ -67,7 +67,7 @@ export default function LoginPage() {
       below={
         <p className="text-muted-foreground">
           {t.dontHaveAccount}{" "}
-          <Link href="/register" className="font-semibold text-accent-text hover:underline dark:text-amber-400">
+          <Link href="/register" prefetch={false} className="font-semibold text-accent-text hover:underline dark:text-amber-400">
             {t.createNewAccountLink}
           </Link>
         </p>
@@ -95,7 +95,7 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           error={fieldErrors.password}
           labelAside={
-            <Link href="/forgot-password" className="text-sm font-medium text-accent-text hover:underline dark:text-amber-400">
+            <Link href="/forgot-password" prefetch={false} className="text-sm font-medium text-accent-text hover:underline dark:text-amber-400">
               {t.forgotPassword}
             </Link>
           }
