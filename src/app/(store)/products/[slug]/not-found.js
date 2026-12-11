@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { cookies } from "next/headers";
 import { translations } from "@/lib/translations";
 

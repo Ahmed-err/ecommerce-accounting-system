@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { Loader2, PackageSearch } from "lucide-react";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { trackGuestOrderAction } from "@/app/actions/user-orders";

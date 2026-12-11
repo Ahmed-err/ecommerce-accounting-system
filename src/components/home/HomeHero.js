@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import ProductImage from "@/components/media/ProductImage";
 import DepthStage from "@/components/motion/DepthStage";

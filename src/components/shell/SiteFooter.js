@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import BrandLockup from "@/components/brand/BrandLockup";
 import DeveloperCredit from "@/components/brand/DeveloperCredit";
 import { useLanguage, useT } from "@/context/LanguageContext";

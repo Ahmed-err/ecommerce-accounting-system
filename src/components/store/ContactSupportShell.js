@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { motion } from "framer-motion";
 import { Phone, Mail, MessageCircle, MapPin, Clock, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";

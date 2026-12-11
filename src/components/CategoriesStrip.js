@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import ProductImage from "@/components/media/ProductImage";
 import Tilt3D from "@/components/motion/Tilt3D";
 import { useLanguage, useT } from "@/context/LanguageContext";

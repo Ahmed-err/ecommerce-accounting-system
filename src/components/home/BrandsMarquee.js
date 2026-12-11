@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 
