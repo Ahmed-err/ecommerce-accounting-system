@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { Search as SearchIcon, X, Loader2 } from "lucide-react";
 import { getCatalogProducts } from "@/app/actions/catalog";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { useDebounce } from "@/hooks/useDebounce";

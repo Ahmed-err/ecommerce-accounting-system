@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { translateCategory } from "@/lib/i18n/translate-category";
 import { useCart } from "@/components/store/CartProvider";

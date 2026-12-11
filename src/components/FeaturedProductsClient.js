@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { motion } from "framer-motion";
 import ProductCard from "@/components/store/ProductCard";
 import { ArrowRight } from "lucide-react";

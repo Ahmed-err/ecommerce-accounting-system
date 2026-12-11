@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useEffect, useId, useRef, useState } from "react";
 import { Bell, ChevronDown, LayoutDashboard, LogOut, Package, Settings, ShoppingCart, User, Zap } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
@@ -150,9 +150,7 @@ export default function HeaderActions() {
       {session ? (
         <AccountMenu session={session} t={t} />
       ) : (
-        // No prefetch: this link sits on every store page, and each prefetch ran the proxy and
-        // rendered /login on the server, costing Vercel Active CPU on every page view.
-        <Link href="/login" prefetch={false} className={cn(buttonVariants({ size: "sm" }), "hidden h-10 gap-2 whitespace-nowrap px-4 lg:inline-flex")}>
+        <Link href="/login" className={cn(buttonVariants({ size: "sm" }), "hidden h-10 gap-2 whitespace-nowrap px-4 lg:inline-flex")}>
           <User className="size-4" aria-hidden="true" />
           {t.login}
         </Link>

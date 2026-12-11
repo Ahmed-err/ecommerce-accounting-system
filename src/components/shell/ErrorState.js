@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useT } from "@/context/LanguageContext";
 

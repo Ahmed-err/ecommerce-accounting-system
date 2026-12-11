@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ShoppingBag, ArrowRight, ArrowLeft, AlertTriangle, Check, Loader2, User, MapPin, CreditCard, Package, Shield, Smartphone, Phone } from "lucide-react";
@@ -1135,7 +1135,6 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
               {t.haveAccount}{" "}
               <Link
                 href="/login"
-                prefetch={false}
                 className="font-semibold text-accent-text hover:underline dark:text-amber-400"
               >
                 {t.loginInstead}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 
 /** Terms and privacy: title, last-updated date and the stored HTML (already sanitised). */
 export default function LegalDoc({ html, title, updatedAt, lang, t }) {

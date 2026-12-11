@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/IntentLink";
 import { useEffect, useState } from "react";
 import { Bell, LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingCart, Zap } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
@@ -132,7 +132,7 @@ export default function MobileMenu() {
             </div>
             {!session ? (
               <div className="border-t border-border p-4">
-                <Link href="/login" prefetch={false} onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+                <Link href="/login" onClick={close} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
                   {t.login}
                 </Link>
               </div>
