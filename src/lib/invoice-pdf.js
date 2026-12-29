@@ -1,6 +1,7 @@
-import PDFDocument from "pdfkit";
-import path from "path";
-import fs from "fs";
+// The standalone build carries its font data inside; the normal one reads it from disk,
+// which Cloudflare Workers do not have.
+import PDFDocument from "pdfkit/js/pdfkit.standalone.js";
+import arabicFont from "@/fonts/noto-sans-arabic-base64";
 
 /**
  * Server-only: A4 invoice PDF aligned with the admin / customer invoice view.
@@ -11,17 +12,12 @@ export function generateInvoicePdfBuffer(receipt) {
   const isRTL = !!receipt.isRTL;
   const chunks = [];
 
-  const fontPath = path.join(process.cwd(), "src", "fonts", "NotoSansArabic-Regular.ttf");
-  const hasArabicFont = fs.existsSync(fontPath);
-
   const doc = new PDFDocument({ size: "A4", margin: 48, bufferPages: true });
 
-  if (hasArabicFont) {
-    doc.registerFont("InvBody", fontPath);
-  }
-
-  const body = hasArabicFont && lang === "ar" ? "InvBody" : "Helvetica";
-  const bold = hasArabicFont && lang === "ar" ? "InvBody" : "Helvetica-Bold";
+  const isArabic = lang === "ar";
+  if (isArabic) doc.registerFont("InvBody", Buffer.from(arabicFont, "base64"));
+  const body = isArabic ? "InvBody" : "Helvetica";
+  const bold = isArabic ? "InvBody" : "Helvetica-Bold";
 
   doc.on("data", (c) => chunks.push(c));
 

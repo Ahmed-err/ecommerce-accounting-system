@@ -12,7 +12,7 @@
 // const products = await prisma.product.findMany();
 
 import { PrismaClient } from "@prisma/client";
-import { Pool } from "pg";
+import { RequestPool } from "@/lib/request-pool";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { attachDatabasePool } from "@vercel/functions";
 import { MODEL_TAGS, invalidateTags } from "@/lib/cache-tags";
@@ -43,7 +43,7 @@ function resolveConnectionString() {
 }
 
 const connectionString = resolveConnectionString();
-const pool = new Pool({
+const pool = new RequestPool({
   connectionString,
   connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS || 15000),
   // Vercel Fluid keeps an instance alive between requests and freezes it when idle; Neon also
