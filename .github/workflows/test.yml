@@ -49,6 +49,7 @@ jobs:
         with:
           name: coverage-report
           path: coverage
+          retention-days: 7
 
   e2e:
     runs-on: ubuntu-24.04 # Playwright 1.58 cannot install browsers on 26.04 (ubuntu-latest since Nov 2026)
@@ -91,3 +92,4 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report
+          retention-days: 7
