@@ -13,6 +13,8 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Shared hosting (Hostinger) blocks the local sockets Turbopack uses to run PostCSS.
+  experimental: { turbopackPluginRuntimeStrategy: 'workerThreads' },
   images: {
     // Cloudinary resizes product photos itself; see src/lib/image-loader.js.
     loader: 'custom',

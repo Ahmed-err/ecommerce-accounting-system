@@ -11,6 +11,7 @@
     "build": "next build",
     "build:cloudflare": "opennextjs-cloudflare build",
     "deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "build:hostinger": "prisma migrate deploy && next build",
     "build:vercel": "sh scripts/vercel-build.sh",
     "start": "next start",
     "lint": "eslint .",
