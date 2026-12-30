@@ -129,7 +129,7 @@ function homepageFallback() {
 }
 
 // Cleared on writes to products, categories, reviews, banners, offers and store settings;
-// the hour is a safety net (best-seller ranking can lag a sale by up to an hour).
+// the TTL is a safety net (a sale changes stock, which clears it, so the ranking follows).
 const loadHomepageDataCached = cachedQuery(loadHomepageData, ["homepage-data-v2"], {
   tags: [TAGS.homepage],
   revalidate: CACHE_TTL.homepage,

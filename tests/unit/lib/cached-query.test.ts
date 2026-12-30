@@ -13,7 +13,7 @@ describe("cachedQuery", () => {
   it("wraps the loader with unstable_cache, tags and TTL", async () => {
     const load = vi.fn(async (x: number) => x * 2);
     const get = cachedQuery(load, ["k1"], { tags: [TAGS.catalog], revalidate: CACHE_TTL.catalog });
-    expect(unstable_cache).toHaveBeenCalledWith(load, ["k1"], { tags: ["catalog"], revalidate: 3600 });
+    expect(unstable_cache).toHaveBeenCalledWith(load, ["k1"], { tags: ["catalog"], revalidate: CACHE_TTL.catalog });
     expect(await get(2)).toBe(4);
   });
 
@@ -33,6 +33,12 @@ describe("cachedQuery", () => {
 });
 
 describe("cache tags", () => {
+  it("public pages expire rarely: each expiry wakes the database for five minutes", () => {
+    for (const ttl of [CACHE_TTL.catalog, CACHE_TTL.homepage, CACHE_TTL.storeSettings, CACHE_TTL.branding, CACHE_TTL.content]) expect(ttl).toBeGreaterThanOrEqual(12 * 60 * 60);
+    // Polled every two minutes by an open POS or admin screen.
+    for (const ttl of [CACHE_TTL.stock, CACHE_TTL.notifications]) expect(ttl).toBeGreaterThanOrEqual(60 * 60);
+  });
+
   it("clears catalog, stock and homepage on product writes (POS stock, storefront)", () => {
     expect(MODEL_TAGS.Product).toEqual(expect.arrayContaining([TAGS.catalog, TAGS.stock, TAGS.homepage]));
   });
