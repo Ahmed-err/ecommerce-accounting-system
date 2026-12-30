@@ -46,8 +46,3 @@ next-env.d.ts
 
 # Read-only data exports (scripts/export)
 /export/
-
-# cloudflare
-.open-next/
-.wrangler/
-.dev.vars*

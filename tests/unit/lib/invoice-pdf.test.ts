@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-// Cloudflare Workers have no project files on disk, so the PDF must bring its fonts along.
+// The built app may run without the project files, so the PDF must bring its fonts along.
 const noDisk = vi.hoisted(() => () => {
   throw new Error("no files here");
 });

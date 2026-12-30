@@ -1,5 +1,5 @@
-// The standalone build carries its font data inside; the normal one reads it from disk,
-// which Cloudflare Workers do not have.
+// The standalone build carries its font data inside, so the PDF works wherever the app runs,
+// even when the build output leaves out src/fonts.
 import PDFDocument from "pdfkit/js/pdfkit.standalone.js";
 import arabicFont from "@/fonts/noto-sans-arabic-base64";
 
