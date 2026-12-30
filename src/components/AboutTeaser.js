@@ -33,7 +33,7 @@ export default function AboutTeaser() {
             </p>
 
             <div className="bg-amber-500/10 dark:bg-white/5 border border-amber-500/20 dark:border-white/10 rounded-2xl p-5 space-y-2 sm:p-6">
-              <p className="text-accent-text dark:text-amber-500 font-bold text-sm sm:text-base">
+              <p className="text-amber-800 dark:text-amber-500 font-bold text-sm sm:text-base">
                 {t.sudanTouch}
               </p>
               <p className="text-muted-foreground text-xs sm:text-sm">{t.sudanTouchDesc}</p>
