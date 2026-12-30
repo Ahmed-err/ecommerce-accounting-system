@@ -35,15 +35,17 @@ export const MODEL_TAGS = {
 };
 
 // How long a cached read may live if no write clears it first. Writes clear tags at once;
-// these are only a safety net, long enough that an idle store lets Neon suspend.
+// these are only a safety net. Every expiry wakes Neon for at least five minutes, and each
+// filter, page and product is its own entry, so an hour here kept it awake half of every day
+// (December 2026, visitors and crawlers alone).
 export const CACHE_TTL = {
-  catalog: 60 * 60,
-  stock: 10 * 60,
-  homepage: 60 * 60,
+  catalog: 12 * 60 * 60,
+  stock: 60 * 60,
+  homepage: 12 * 60 * 60,
   branding: 24 * 60 * 60,
-  storeSettings: 60 * 60,
+  storeSettings: 24 * 60 * 60,
   authUsers: 30 * 60,
-  notifications: 10 * 60,
+  notifications: 60 * 60,
   content: 24 * 60 * 60,
 };
 
