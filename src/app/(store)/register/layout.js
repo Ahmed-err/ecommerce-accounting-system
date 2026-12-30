@@ -10,6 +10,7 @@ export async function generateMetadata() {
   const b = getBrandingForLang(branding, lang);
   return {
     title: t.register + " | " + b.brandName,
+    robots: { index: false },
   };
 }
 

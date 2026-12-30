@@ -261,7 +261,7 @@ export default function ProductReviewsClient({ productId, embedded = false }) {
                         )}
                       >
                         <span className="min-w-[2.25rem] text-end sm:min-w-[2.75rem]">{Math.round(b.pct)}%</span>
-                        <span className="min-w-[2rem] text-muted-foreground/70 tabular-nums sm:min-w-[2.5rem]">
+                        <span className="min-w-[2rem] text-muted-foreground tabular-nums sm:min-w-[2.5rem]">
                           ({b.count})
                         </span>
                       </div>

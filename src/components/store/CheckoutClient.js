@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ShoppingBag, ArrowRight, ArrowLeft, AlertTriangle, Check, Loader2, User, MapPin, CreditCard, Package, Shield, Smartphone, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -376,22 +376,22 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
 
   if (cartCount === 0) {
     return (
-      <motion.div
+      <m.div
         className="py-16 text-center sm:py-20"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <motion.div
+        <m.div
           className="mb-6 inline-flex rounded-full bg-muted p-4"
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           <ShoppingBag className="h-10 w-10 text-muted-foreground" />
-        </motion.div>
+        </m.div>
         <h2 className="mb-2 text-2xl font-bold text-foreground">{t.cartEmpty}</h2>
         <p className="mb-8 text-muted-foreground">{t.addSomeProducts}</p>
-        <motion.div
+        <m.div
           className="space-y-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -403,13 +403,13 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
               {t.browseProducts}
             </Button>
           </Link>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     );
   }
 
   return (
-    <motion.div
+    <m.div
       className={cn(
         "grid grid-cols-1 gap-6 pb-28 sm:gap-8 lg:grid-cols-12 lg:gap-8 lg:pb-0 xl:gap-10",
         isRTL ? "text-right" : "text-left"
@@ -430,7 +430,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
           {t.continueShopping}
         </Link>
 
-        <motion.div
+        <m.div
           className={cn(panelClass, "mb-2 p-4 sm:p-5")}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -465,7 +465,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                     aria-hidden
                   />
                 )}
-                <motion.div
+                <m.div
                   className={cn(
                     "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold sm:h-10 sm:w-10",
                     step <= currentStep ? "bg-amber-500 text-black" : "bg-muted text-muted-foreground"
@@ -475,7 +475,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 >
                   {step < currentStep ? <Check className="h-4 w-4" /> : step}
-                </motion.div>
+                </m.div>
                 <span
                   className={cn(
                     "mt-2 text-center text-[10px] font-medium sm:text-xs",
@@ -487,12 +487,12 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Error Display */}
         <AnimatePresence>
           {error && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -516,14 +516,14 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                   {t.dismiss}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         <AnimatePresence mode="wait">
           {/* Customer Information Step */}
           {currentStep === 1 && (
-            <motion.div
+            <m.div
               key="step1"
               className={cn(panelClass, "mb-6 space-y-4 p-4 sm:p-6")}
               initial={{ opacity: 0, x: -20 }}
@@ -582,13 +582,13 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                       }}
                     />
                     {formErrors.name && (
-                      <motion.span
+                      <m.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="absolute end-3 top-1/2 -translate-y-1/2 text-destructive"
                       >
                         <AlertTriangle className="h-4 w-4" />
-                      </motion.span>
+                      </m.span>
                     )}
                   </div>
                   {formErrors.name && (
@@ -620,13 +620,13 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                       }}
                     />
                     {formErrors.phone && (
-                      <motion.span
+                      <m.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="absolute end-3 top-1/2 -translate-y-1/2 text-destructive"
                       >
                         <AlertTriangle className="h-4 w-4" />
-                      </motion.span>
+                      </m.span>
                     )}
                   </div>
                   {formErrors.phone && (
@@ -666,7 +666,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                     {t.shippingCityLabel} *
                   </label>
                   <div className="relative">
-                    <select
+                    <select aria-label={t.shippingCityLabel}
                       className={cn(
                         fieldBase,
                         "cursor-pointer appearance-none",
@@ -692,13 +692,13 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                       </svg>
                     </div>
                     {formErrors.city && (
-                      <motion.span
+                      <m.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="absolute end-10 top-1/2 -translate-y-1/2 text-destructive"
                       >
                         <AlertTriangle className="h-4 w-4" />
-                      </motion.span>
+                      </m.span>
                     )}
                   </div>
                   {formErrors.city && (
@@ -729,13 +729,13 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                       }}
                     />
                     {formErrors.address && (
-                      <motion.span
+                      <m.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="absolute end-3 top-3 text-destructive"
                       >
                         <AlertTriangle className="h-4 w-4" />
-                      </motion.span>
+                      </m.span>
                     )}
                   </div>
                   {formErrors.address && (
@@ -748,7 +748,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                 <label className="text-sm text-muted-foreground">
                   {t.deliveryNotes}
                 </label>
-                <textarea
+                <textarea aria-label={t.deliveryNotes}
                   rows={2}
                   className={cn(
                     fieldBase,
@@ -779,12 +779,12 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                   <ForwardArrow className="h-4 w-4 shrink-0" />
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* Payment Method Step */}
           {currentStep === 2 && (
-            <motion.div 
+            <m.div 
               key="step2"
               className={cn(panelClass, "mb-6 space-y-4 p-4 sm:p-6")}
               initial={{ opacity: 0, x: -20 }}
@@ -959,12 +959,12 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                   <ForwardArrow className="h-4 w-4 shrink-0" />
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* Review Order Step */}
           {currentStep === 3 && (
-            <motion.div
+            <m.div
               key="step3"
               className={cn(panelClass, "mb-6 space-y-4 p-4 sm:p-6")}
               initial={{ opacity: 0, x: -20 }}
@@ -1023,7 +1023,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
                   {lang === "ar" ? "السابق" : "Previous"}
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -1175,7 +1175,7 @@ export default function CheckoutClient({ shippingOptions, proofWhatsappDigits = 
           </div>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -24,8 +24,8 @@ const receipt = (lang: string) => ({
 
 describe("invoice PDF without a file system", () => {
   it.each([
-    ["en", "/BaseFont /Helvetica-Bold"],
-    ["ar", "NotoSansArabic"],
+    ["en", "Cairo"],
+    ["ar", "Cairo"],
   ])("renders %s with its own font", async (lang, font) => {
     const pdf = Buffer.from(await generateInvoicePdfBuffer(receipt(lang))).toString("latin1");
     expect(pdf.startsWith("%PDF-")).toBe(true);

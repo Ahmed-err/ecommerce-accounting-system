@@ -676,6 +676,7 @@ const dictionary = {
   "accRangeMonth": "هذا الشهر",
   "accRangeCustom": "مخصص",
   "accFrom": "من",
+  "accPeriod": "الفترة",
   "accTo": "إلى",
   "accApplyRange": "تطبيق",
   "accKpiRevenue": "إجمالي الإيرادات",

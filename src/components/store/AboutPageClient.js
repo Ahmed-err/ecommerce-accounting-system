@@ -2,8 +2,8 @@
 
 import Link from "@/components/IntentLink";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import * as LucideIcons from "lucide-react";
+import { m } from "framer-motion";
+import { Award, BadgeCheck, Clock, Headphones, Package, Shield, ShieldCheck, Star, Truck, User, Users, Wrench, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,9 @@ function GridPattern({ className }) {
     </svg>
   );
 }
+
+// Icons a feature may name in the database. Importing the whole set added 150 KB to this page.
+const ICONS = { Award, BadgeCheck, Clock, Headphones, Package, Shield, ShieldCheck, Star, Truck, Users, Wrench, Zap };
 
 const STAGGER = { visible: { transition: { staggerChildren: 0.08 } } };
 const FADE_UP = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } };
@@ -72,16 +75,16 @@ export default function AboutPageClient({ store, features, team }) {
       <section className="relative overflow-hidden border-b border-border bg-muted/30">
         <GridPattern />
         <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center">
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center">
             <h1 className="text-4xl font-black tracking-tight text-foreground sm:text-5xl">{name}</h1>
             {slogan ? <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">{slogan}</p> : null}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className={cn("grid gap-10 lg:grid-cols-2 lg:items-center", isRTL && "lg:[direction:rtl]")}>
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: isRTL ? 40 : -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -102,8 +105,8 @@ export default function AboutPageClient({ store, features, team }) {
                 <p className="mt-1 text-muted-foreground">{vision}</p>
               </div>
             ) : null}
-          </motion.div>
-          <motion.div
+          </m.div>
+          <m.div
             initial={{ opacity: 0, x: isRTL ? -40 : 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -114,17 +117,17 @@ export default function AboutPageClient({ store, features, team }) {
               <Image src={store.aboutImageUrl} alt="" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             ) : (
               <div className="flex h-full items-center justify-center bg-gradient-to-br from-amber-500/20 to-background p-8 text-center text-muted-foreground">
-                <LucideIcons.Zap className="h-24 w-24 text-amber-500/40" aria-hidden />
+                <Zap className="h-24 w-24 text-amber-500/40" aria-hidden />
               </div>
             )}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       <section className="border-y border-border bg-muted/20 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="reveal mb-10 text-center text-2xl font-black text-foreground">{t.aboutWhyTitle}</h2>
-          <motion.div
+          <m.div
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
             initial="hidden"
             whileInView="visible"
@@ -134,9 +137,9 @@ export default function AboutPageClient({ store, features, team }) {
             {displayFeatures.map((f, i) => {
               const title = f.titleKey ? t[f.titleKey] : lang === "ar" ? f.titleAr : f.titleEn;
               const desc = f.descKey ? t[f.descKey] : lang === "ar" ? f.descAr : f.descEn;
-              const IconComp = LucideIcons[f.iconKey] || LucideIcons.Shield;
+              const IconComp = ICONS[f.iconKey] || Shield;
               return (
-                <motion.div
+                <m.div
                   key={f.id || i}
                   variants={FADE_UP}
                   className="rounded-2xl border border-border bg-card p-6 shadow-sm"
@@ -146,10 +149,10 @@ export default function AboutPageClient({ store, features, team }) {
                   </div>
                   <h3 className="font-bold text-foreground">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                </motion.div>
+                </m.div>
               );
             })}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -168,7 +171,7 @@ export default function AboutPageClient({ store, features, team }) {
                         <Image src={m.photo} alt="" fill className="object-cover" sizes="112px" />
                       ) : (
                         <div className="flex h-full items-center justify-center text-muted-foreground">
-                          <LucideIcons.User className="h-12 w-12" />
+                          <User className="h-12 w-12" />
                         </div>
                       )}
                     </div>

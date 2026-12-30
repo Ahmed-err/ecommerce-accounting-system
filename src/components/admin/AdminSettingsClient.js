@@ -334,6 +334,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
                       <Input value={o.ctaTextEn || ""} onChange={(e) => setHomepage((p) => ({ ...p, offers: p.offers.map((it) => it.id === o.id ? { ...it, ctaTextEn: e.target.value } : it) }))} placeholder={lang === "ar" ? "نص الزر إنجليزي" : "CTA text EN"} />
                       <Input
                         type="datetime-local"
+                        aria-label={lang === "ar" ? "تاريخ انتهاء العرض" : "Offer end date"}
                         value={formatDateTimeLocal(o.expiresAt)}
                         onChange={(e) => setHomepage((p) => ({ ...p, offers: p.offers.map((it) => it.id === o.id ? { ...it, expiresAt: e.target.value } : it) }))}
                         placeholder={lang === "ar" ? "تاريخ الانتهاء" : "Expires at"}
@@ -485,7 +486,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
           <Input value={store.instagramUrl || ""} onChange={(e) => setStore((p) => ({ ...p, instagramUrl: e.target.value }))} placeholder={lang === "ar" ? "رابط إنستغرام" : "Instagram URL"} />
           <Input value={store.tiktokUrl || ""} onChange={(e) => setStore((p) => ({ ...p, tiktokUrl: e.target.value }))} placeholder={lang === "ar" ? "رابط تيك توك" : "TikTok URL"} />
           <Select value={store.defaultLanguage || "ar"} onValueChange={(v) => setStore((p) => ({ ...p, defaultLanguage: v }))}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label={t.language}><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="ar">العربية</SelectItem>
               <SelectItem value="en">English</SelectItem>
@@ -774,7 +775,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
           </p>
           <div className="space-y-2">
             <p className="text-sm font-medium">{lang === "ar" ? "نوع الطابعة" : "Printer output"}</p>
-            <select
+            <select aria-label={lang === "ar" ? "نوع الطابعة" : "Printer output"}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               value={store.posPrinterType === "PDF" ? "PDF" : "THERMAL"}
               onChange={(e) =>
@@ -787,7 +788,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
           </div>
           <div className="space-y-2">
             <p className="text-sm font-medium">{lang === "ar" ? "الاتصال (حراري)" : "Thermal connection"}</p>
-            <select
+            <select aria-label={lang === "ar" ? "الاتصال (حراري)" : "Thermal connection"}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               value={store.posPrinterConnection === "BLUETOOTH" ? "BLUETOOTH" : "USB"}
               onChange={(e) =>
@@ -811,7 +812,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
           </label>
           <div className="space-y-2">
             <p className="text-sm font-medium">{lang === "ar" ? "عرض الورق" : "Paper width"}</p>
-            <select
+            <select aria-label={lang === "ar" ? "عرض الورق" : "Paper width"}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               value={store.posPrinterPaperWidth === "58" ? "58" : "80"}
               onChange={(e) =>
@@ -935,7 +936,7 @@ export default function AdminSettingsClient({ initialTab, initialData, lang }) {
             <div className="space-y-2">
               <p className="text-sm font-medium text-foreground">{t.adminBackupFormatLabel}</p>
               <Select value={backupFormat} onValueChange={setBackupFormat}>
-                <SelectTrigger className="max-w-md">
+                <SelectTrigger aria-label={t.adminBackupFormatLabel} className="max-w-md">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

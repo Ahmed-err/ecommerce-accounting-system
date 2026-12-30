@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Bar,
   BarChart,
@@ -185,7 +185,7 @@ function OverviewTab({ data, loading, onRefresh }) {
   return (
     <div className="space-y-8">
       <div className="flex justify-end">
-        <Button variant="outline" size="sm" className="border-border text-foreground" onClick={onRefresh}>
+        <Button variant="outline" size="sm" className="border-border text-foreground" aria-label={lang === "ar" ? "تحديث" : "Refresh"} onClick={onRefresh}>
           <RefreshCw className="h-4 w-4" />
         </Button>
       </div>
@@ -202,7 +202,7 @@ function OverviewTab({ data, loading, onRefresh }) {
               { label: t.suppliersKpiPendingDelivery, value: kpis.pendingDeliveries },
               { label: t.suppliersKpiOverduePay, value: kpis.overduePayments },
             ].map((c, i) => (
-              <motion.div
+              <m.div
                 key={c.label}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -211,7 +211,7 @@ function OverviewTab({ data, loading, onRefresh }) {
               >
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{c.label}</p>
                 <p className="mt-2 text-2xl font-black text-foreground">{c.value}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 
@@ -256,7 +256,7 @@ function OverviewTab({ data, loading, onRefresh }) {
 
           <div className="rounded-2xl border border-border bg-card p-4">
             <h3 className="mb-4 text-sm font-bold text-foreground">{t.suppliersRecentPurchases}</h3>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-left text-sm text-muted-foreground">
                 <thead>
                   <tr className="border-b border-border text-xs uppercase text-muted-foreground">
@@ -405,7 +405,7 @@ function SuppliersTab({ t, isRTL, role = "" }) {
           onChange={(e) => setQ(e.target.value)}
           className="max-w-xs border-border bg-background text-foreground"
         />
-        <select
+        <select aria-label={t.adminStatus}
           value={status}
           onChange={(e) => setStatus(e.target.value)}
           className="rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground"
@@ -430,7 +430,7 @@ function SuppliersTab({ t, isRTL, role = "" }) {
         </Button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-border">
+      <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-border">
         <table className="w-full text-sm text-muted-foreground">
           <thead>
             <tr className="border-b border-border bg-muted/60 text-xs uppercase text-muted-foreground">
@@ -506,7 +506,7 @@ function SuppliersTab({ t, isRTL, role = "" }) {
             ))}
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-foreground">{t.suppliersField_category || (lang === "ar" ? "الفئة" : "Category")}</label>
-              <select
+              <select aria-label={t.suppliersField_category || (lang === "ar" ? "الفئة" : "Category")}
                 className="w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 value={form.category || ""}
                 onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
@@ -519,7 +519,7 @@ function SuppliersTab({ t, isRTL, role = "" }) {
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-foreground">{t.suppliersField_paymentTerms}</label>
-              <select
+              <select aria-label={t.suppliersField_paymentTerms}
                 className="w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 value={form.paymentTerms || "NET30"}
                 onChange={(e) => setForm((p) => ({ ...p, paymentTerms: e.target.value }))}
@@ -758,7 +758,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
       </div>
 
       {/* Phone: each purchase is a labelled card; wider screens keep the table. */}
-      <div className="rounded-2xl border border-border sm:overflow-x-auto">
+      <div tabIndex={0} className="rounded-2xl border border-border sm:overflow-x-auto">
         <table className="block w-full text-sm text-muted-foreground sm:table">
           <thead className="hidden sm:table-header-group">
             <tr className="border-b border-border bg-muted/60 text-xs uppercase text-muted-foreground">
@@ -898,7 +898,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
             <div className="space-y-4 px-4 py-4 text-sm sm:px-6 sm:py-5">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-foreground">{t.suppliersColSupplier} <span className="text-red-500">*</span></label>
-                <select
+                <select aria-label={t.suppliersColSupplier}
                   className="w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                   value={pForm.supplierId}
                   onChange={(e) => setPForm((p) => ({ ...p, supplierId: e.target.value }))}
@@ -914,7 +914,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
                 <p className="text-sm font-medium text-foreground">{t.suppliersAddLine}</p>
                 {lines.map((l, i) => (
                 <div key={i} className="grid gap-2 rounded-lg border border-border bg-muted/30 p-2 sm:grid-cols-4">
-                  <select
+                  <select aria-label={t.inventorySelectProduct}
                     className="rounded-lg border border-border bg-background p-2 text-sm text-foreground sm:col-span-2 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                     value={l.productId}
                     onChange={(e) => {
@@ -974,7 +974,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <label className="text-sm font-medium text-foreground">{t.suppliersColDue}</label>
-                  <Input
+                  <Input aria-label={t.suppliersColDue}
                     type="date"
                     className="border-border bg-background"
                     value={pForm.dueDate}
@@ -983,7 +983,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-sm font-medium text-foreground">{t.suppliersInvoiceRef}</label>
-                  <Input
+                  <Input aria-label={t.suppliersInvoiceRef}
                     placeholder={t.suppliersInvoiceRef}
                     className="border-border bg-background"
                     value={pForm.invoiceRef}
@@ -992,7 +992,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
                   <label className="text-sm font-medium text-foreground">{t.suppliersPaidNow}</label>
-                  <Input
+                  <Input aria-label={t.suppliersPaidNow}
                     type="number"
                     min="0"
                     step="0.01"
@@ -1045,7 +1045,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
             ) : null}
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-foreground">{t.suppliersPayAmount} <span className="text-red-500">*</span></label>
-              <Input
+              <Input aria-label={t.suppliersPayAmount}
                 type="number"
                 min="0"
                 step="0.01"
@@ -1057,7 +1057,7 @@ ${p.invoiceRef ? `<p>${esc(t.suppliersInvoiceRef)}: ${esc(p.invoiceRef)}</p>` : 
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-foreground">{t.suppliersPayMethod}</label>
-              <select
+              <select aria-label={t.suppliersPayMethod}
                 className="w-full rounded-lg border border-border bg-background p-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/50"
                 value={payForm.method || "CASH"}
                 onChange={(e) => setPayForm((p) => ({ ...p, method: e.target.value }))}
@@ -1135,11 +1135,11 @@ function ReportsTab({ t, isRTL }) {
       <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-border bg-card/70 p-3 sm:p-4">
         <div>
           <label className="text-xs text-muted-foreground">{t.suppliersReportFrom}</label>
-          <Input type="date" className="border-border bg-background text-foreground" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <Input aria-label={t.suppliersReportFrom} type="date" className="border-border bg-background text-foreground" value={from} onChange={(e) => setFrom(e.target.value)} />
         </div>
         <div>
           <label className="text-xs text-muted-foreground">{t.suppliersReportTo}</label>
-          <Input type="date" className="border-border bg-background text-foreground" value={to} onChange={(e) => setTo(e.target.value)} />
+          <Input aria-label={t.suppliersReportTo} type="date" className="border-border bg-background text-foreground" value={to} onChange={(e) => setTo(e.target.value)} />
         </div>
         <Button className="bg-amber-500 text-black" onClick={load}>
           {t.suppliersApplyRange}

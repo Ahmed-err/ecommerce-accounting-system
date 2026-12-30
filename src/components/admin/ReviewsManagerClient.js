@@ -133,7 +133,7 @@ export default function ReviewsManagerClient({ initialRows, stats, total = 0, pa
       >
         <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={ar ? "بحث بالمراجع أو المنتج أو النص" : "Search reviewer, product or text"} className="w-full bg-background sm:max-w-xs" />
         <Select value={params.get("status") || "all"} onValueChange={(v) => go({ status: v })}>
-          <SelectTrigger className="w-full bg-background sm:w-44"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label={ar ? "الحالة" : "Status"} className="w-full bg-background sm:w-44"><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{ar ? "كل الحالات" : "All statuses"}</SelectItem>
             <SelectItem value="PENDING">{statusLabel.PENDING}</SelectItem>

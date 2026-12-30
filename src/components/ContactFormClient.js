@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Send, CheckCircle } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage, useT } from "@/context/LanguageContext";
@@ -65,19 +65,19 @@ export default function ContactFormClient({ defaultSubject }) {
 
   if (success) {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm md:p-12"
       >
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
+        <m.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
           <CheckCircle className="mx-auto h-16 w-16 text-emerald-500 dark:text-emerald-400" />
-        </motion.div>
+        </m.div>
         <h2 className="mt-4 text-2xl font-bold text-foreground">{t.contactFormSuccess}</h2>
         <Button onClick={() => setSuccess(false)} variant="outline" className="mt-6 border-border">
           {t.sendMessage}
         </Button>
-      </motion.div>
+      </m.div>
     );
   }
 

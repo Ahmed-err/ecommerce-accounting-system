@@ -80,9 +80,10 @@
   }
 
   /* Page transition: each store page swings up into place from behind the screen. */
+  /* It never starts invisible, or slow phones would show a blank page until it runs. */
   @keyframes page-enter {
-    from { opacity: 0; transform: perspective(1400px) translate3d(0, 60px, -160px) rotateX(10deg); }
-    to { opacity: 1; transform: none; }
+    from { transform: perspective(1400px) translate3d(0, 60px, -160px) rotateX(10deg); }
+    to { transform: none; }
   }
   .page-enter {
     animation: page-enter 650ms var(--ease-out-expo) both;

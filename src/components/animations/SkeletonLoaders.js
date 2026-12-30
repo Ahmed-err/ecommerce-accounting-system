@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export function SkeletonCard() {
   return (
@@ -90,19 +90,19 @@ export function SkeletonCart() {
 
 export function Shimmer({ className = "" }) {
   return (
-    <motion.div
+    <m.div
       className={`relative overflow-hidden bg-muted ${className}`}
       initial={{ opacity: 0.5 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
     >
-      <motion.div
+      <m.div
         className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/5 to-transparent"
         initial={{ x: "-100%" }}
         animate={{ x: "100%" }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
       />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -115,7 +115,7 @@ export function Spinner({ size = "md" }) {
   };
 
   return (
-    <motion.div
+    <m.div
       className={`${sizes[size]} border-2 border-amber-500/30 border-t-amber-500 rounded-full`}
       animate={{ rotate: 360 }}
       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -127,7 +127,7 @@ export function DotsLoader() {
   return (
     <div className="flex gap-1">
       {[0, 1, 2].map((i) => (
-        <motion.div
+        <m.div
           key={i}
           className="w-2 h-2 bg-amber-500 rounded-full"
           animate={{ y: [0, -6, 0] }}
@@ -143,14 +143,14 @@ export function PageLoader({ text }) {
     <div className="min-h-screen bg-background flex items-center justify-center">
       <div className="text-center space-y-4">
         <Spinner size="xl" />
-        <motion.p
+        <m.p
           className="text-muted-foreground text-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
           {text || "Loading..."}
-        </motion.p>
+        </m.p>
       </div>
     </div>
   );

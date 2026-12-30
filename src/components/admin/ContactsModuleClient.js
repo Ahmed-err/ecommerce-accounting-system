@@ -84,7 +84,7 @@ export default function ContactsModuleClient() {
         <p className="text-sm text-muted-foreground">{t.adminContactsSubtitle}</p>
       </div>
 
-      <select
+      <select aria-label={t.adminStatus}
         value={status}
         onChange={(e) => setStatus(e.target.value)}
         className="rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground"
@@ -95,7 +95,7 @@ export default function ContactsModuleClient() {
         <option value="REPLIED">{t.contactStatusReplied}</option>
       </select>
 
-      <div className="overflow-x-auto rounded-2xl border border-border">
+      <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-border">
         <table className="w-full text-sm text-muted-foreground">
           <thead>
             <tr className="border-b border-border bg-muted/60 text-xs uppercase text-muted-foreground">

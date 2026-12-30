@@ -265,7 +265,7 @@ export default function InventoryReportActions({
     return items;
   }, [getParam, t, categoryName, supplierName, lang]);
 
-  const generated = new Date().toLocaleString(lang === "ar" ? "ar-SD" : "en-US");
+  const generated = new Date().toLocaleString(lang === "ar" ? "ar-SD-u-nu-latn" : "en-US");
 
   const pageSummary = useMemo(
     () =>
@@ -278,7 +278,7 @@ export default function InventoryReportActions({
 
   const formatMoney = useCallback(
     (n) =>
-      `${Math.round(Number(n) || 0).toLocaleString(lang === "ar" ? "ar-SD" : "en-US")} ${currency || ""}`.trim(),
+      `${Math.round(Number(n) || 0).toLocaleString(lang === "ar" ? "ar-SD-u-nu-latn" : "en-US")} ${currency || ""}`.trim(),
     [lang, currency]
   );
 

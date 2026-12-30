@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -134,12 +134,12 @@ export default function DashboardClient({ data, filters }) {
         </div>
       </div>
 
-      <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <m.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }} className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {data.kpis.map((k) => {
           const Icon = KPI_ICONS[k.id] || DollarSign;
           const up = k.change != null && k.change >= 0;
           return (
-            <motion.div key={k.id} variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}>
+            <m.div key={k.id} variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}>
               <Link href={k.href}>
                 <Card className="bg-card border-border rounded-2xl hover:border-amber-500/30 transition-colors">
                   <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -162,10 +162,10 @@ export default function DashboardClient({ data, filters }) {
                   </CardContent>
                 </Card>
               </Link>
-            </motion.div>
+            </m.div>
           );
         })}
-      </motion.div>
+      </m.div>
 
       <Card className="bg-card border-border rounded-2xl">
         <CardHeader>

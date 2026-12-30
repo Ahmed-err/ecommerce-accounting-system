@@ -559,7 +559,7 @@ export default function ProductTable({
               value={searchParamsHook.get("status") || "all"}
               onValueChange={handleStatusChange}
             >
-              <SelectTrigger
+              <SelectTrigger aria-label={t.adminStatus}
                 className="h-10 w-full bg-background border-border text-foreground sm:w-[150px] rounded-xl"
                 dir={isRTL ? "rtl" : "ltr"}
               >
@@ -578,7 +578,7 @@ export default function ProductTable({
               value={searchParamsHook.get("category") || "all"}
               onValueChange={handleCategoryChange}
             >
-              <SelectTrigger
+              <SelectTrigger aria-label={t.suppliersColCategory}
                 className="h-10 w-full bg-background border-border text-foreground sm:w-[160px] rounded-xl"
                 dir={isRTL ? "rtl" : "ltr"}
               >
@@ -598,7 +598,7 @@ export default function ProductTable({
               value={searchParamsHook.get("supplier") || "all"}
               onValueChange={handleSupplierChange}
             >
-              <SelectTrigger
+              <SelectTrigger aria-label={t.inventorySupplier}
                 className="h-10 w-full bg-background border-border text-foreground sm:w-[160px] rounded-xl"
                 dir={isRTL ? "rtl" : "ltr"}
               >
@@ -617,7 +617,7 @@ export default function ProductTable({
               value={searchParamsHook.get("origin") || "all"}
               onValueChange={handleOriginChange}
             >
-              <SelectTrigger className="h-10 w-full bg-background border-border text-foreground sm:w-[160px] rounded-xl">
+              <SelectTrigger aria-label={t.inventoryOriginLabel} className="h-10 w-full bg-background border-border text-foreground sm:w-[160px] rounded-xl">
                 <SelectValue placeholder={t.inventoryOriginLabel} />
               </SelectTrigger>
               <SelectContent className="border-border bg-popover text-popover-foreground rounded-xl">
@@ -732,7 +732,7 @@ export default function ProductTable({
               {t.inventoryBulkHide}
             </Button>
             <Select value={bulkCategoryId || "x"} onValueChange={(v) => setBulkCategoryId(v === "x" ? "" : v)}>
-              <SelectTrigger
+              <SelectTrigger aria-label={t.suppliersColCategory}
                 className="h-9 min-w-[10rem] max-w-[14rem] border-2 border-border bg-card text-sm font-semibold text-foreground shadow-sm"
                 dir={isRTL ? "rtl" : "ltr"}
               >
@@ -770,7 +770,7 @@ export default function ProductTable({
         </div>
       )}
 
-      <div className="flex-1 overflow-x-auto">
+      <div tabIndex={0} className="flex-1 overflow-x-auto">
         <table
           className={cn(
             "w-full min-w-[1100px] text-sm text-muted-foreground",
@@ -783,6 +783,7 @@ export default function ProductTable({
                 <th className="w-10 px-2 py-3">
                   <input
                     type="checkbox"
+                    aria-label={t.inventorySelectAll}
                     checked={allSelected}
                     onChange={toggleSelectAll}
                     className="rounded border-border"
@@ -868,6 +869,7 @@ export default function ProductTable({
                       <td className="px-2 py-3">
                         <input
                           type="checkbox"
+                          aria-label={p.name}
                           checked={selected.has(p.id)}
                           onChange={() => toggleSelect(p.id)}
                           className="rounded border-border"
@@ -929,6 +931,7 @@ export default function ProductTable({
                             }}
                           >
                             <SelectTrigger
+                              aria-label={t.inventoryOriginLabel}
                               className={cn("h-8 w-[7.5rem]", originBadgeClass(p.origin))}
                               dir={isRTL ? "rtl" : "ltr"}
                             >
@@ -1055,8 +1058,8 @@ export default function ProductTable({
                               variant="ghost"
                               size="icon"
                               className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                              aria-label={`${t.edit} ${p.name}`}
                               onClick={() => openEdit(p)}
-                              aria-label={t.edit}
                             >
                               <Edit className="h-4 w-4" />
                             </Button>
@@ -1064,6 +1067,7 @@ export default function ProductTable({
                               variant="ghost"
                               size="icon"
                               className="h-8 w-8 text-muted-foreground hover:text-red-600 dark:hover:text-red-400"
+                              aria-label={`${t.delete} ${p.name}`}
                               onClick={() => handleDelete(p.id)}
                             >
                               <Trash2 className="h-4 w-4" />
@@ -1160,7 +1164,7 @@ export default function ProductTable({
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 {lang === "ar" ? "الاسم بالإنجليزية" : "English name"} <span className="text-red-500">*</span>
               </label>
-              <Input
+              <Input aria-label={lang === "ar" ? "الاسم بالإنجليزية" : "English name"}
                 value={categoryForm.name}
                 onChange={(e) =>
                   setCategoryForm((prev) => ({ ...prev, name: e.target.value }))
@@ -1174,7 +1178,7 @@ export default function ProductTable({
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 {lang === "ar" ? "الاسم بالعربية" : "Arabic name"}
               </label>
-              <Input
+              <Input aria-label={lang === "ar" ? "الاسم بالعربية" : "Arabic name"}
                 value={categoryForm.nameAr}
                 onChange={(e) =>
                   setCategoryForm((prev) => ({ ...prev, nameAr: e.target.value }))
@@ -1271,6 +1275,7 @@ export default function ProductTable({
                     type="button"
                     size="icon"
                     variant="ghost"
+                    aria-label={t.edit}
                     onClick={() => openCategoryEdit(category)}
                   >
                     <Edit className="h-4 w-4" />
@@ -1280,6 +1285,7 @@ export default function ProductTable({
                     size="icon"
                     variant="ghost"
                     className="text-red-400 hover:text-red-300"
+                    aria-label={t.delete}
                     onClick={() => handleCategoryDelete(category)}
                   >
                     <Trash2 className="h-4 w-4" />

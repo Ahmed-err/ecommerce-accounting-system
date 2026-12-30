@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ShoppingBag,
   Trash2,
@@ -198,7 +198,7 @@ export default function CartPageClient() {
 
   if (cart.length === 0) {
     return (
-      <motion.div
+      <m.div
         className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-4 py-16 text-center shadow-sm sm:px-8 sm:py-24"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -234,7 +234,7 @@ export default function CartPageClient() {
           )}
           {t.startShoppingBtn}
         </Link>
-      </motion.div>
+      </m.div>
     );
   }
 
@@ -279,7 +279,7 @@ export default function CartPageClient() {
               const atCap = item.quantity >= cap;
 
               return (
-                <motion.div
+                <m.div
                   key={item.id}
                   layout
                   initial={{ opacity: 0, x: isRTL ? 12 : -12 }}
@@ -385,7 +385,7 @@ export default function CartPageClient() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </AnimatePresence>

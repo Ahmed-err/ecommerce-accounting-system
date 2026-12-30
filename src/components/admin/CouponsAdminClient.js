@@ -31,7 +31,7 @@ function CouponForm({ value, onChange, onSubmit, onCancel, saving, t, isEdit = f
           <label className="text-sm font-medium text-foreground">
             {t.couponCode || (isAr ? "كود الخصم" : "Coupon Code")} <span className="text-red-500">*</span>
           </label>
-          <Input
+          <Input aria-label={t.couponCode || (isAr ? "كود الخصم" : "Coupon Code")}
             value={value.code}
             onChange={(e) => onChange({ ...value, code: e.target.value.toUpperCase() })}
             placeholder={isAr ? "مثال: SAVE20" : "e.g. SAVE20"}
@@ -43,7 +43,7 @@ function CouponForm({ value, onChange, onSubmit, onCancel, saving, t, isEdit = f
           <label className="text-sm font-medium text-foreground">
             {t.discountLabel || (isAr ? "نسبة الخصم %" : "Discount %")} <span className="text-red-500">*</span>
           </label>
-          <Input
+          <Input aria-label={t.discountLabel || (isAr ? "نسبة الخصم %" : "Discount %")}
             type="number"
             min={1}
             max={100}
@@ -58,7 +58,7 @@ function CouponForm({ value, onChange, onSubmit, onCancel, saving, t, isEdit = f
           <label className="text-sm font-medium text-foreground">
             {isAr ? "تاريخ الانتهاء" : "Expires At"} <span className="text-xs text-muted-foreground">{isAr ? "(اختياري)" : "(optional)"}</span>
           </label>
-          <Input
+          <Input aria-label={isAr ? "تاريخ الانتهاء" : "Expires At"}
             type="datetime-local"
             value={value.expiresAt}
             onChange={(e) => onChange({ ...value, expiresAt: e.target.value })}
@@ -234,7 +234,7 @@ export default function CouponsAdminClient({
           placeholder={lang === "ar" ? "ابحث بالكود..." : "Search by code..."}
           className="h-9 border-border bg-background text-foreground sm:w-64"
         />
-        <select
+        <select aria-label={t.adminStatus}
           value={status}
           onChange={(e) => setStatus(e.target.value)}
           className="h-9 rounded-md border border-border bg-background px-3 text-sm text-foreground"

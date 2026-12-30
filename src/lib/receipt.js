@@ -183,8 +183,8 @@ export function buildReceiptData({
     storePhone: store.contactPhone || "",
     storeLogo: store.showLogo ? store.logoUrl || "" : "",
     invoiceNumber: receiptFromServer.invoiceNumber || receiptFromServer.orderId?.slice(-8) || "",
-    date: d.toLocaleDateString(isAr ? "ar-SD" : "en-US"),
-    time: d.toLocaleTimeString(isAr ? "ar-SD" : "en-US", { hour: "2-digit", minute: "2-digit" }),
+    date: d.toLocaleDateString(isAr ? "ar-SD-u-nu-latn" : "en-US"),
+    time: d.toLocaleTimeString(isAr ? "ar-SD-u-nu-latn" : "en-US", { hour: "2-digit", minute: "2-digit" }),
     // cashier: null for online orders, which have no cashier line.
     cashierName: cashier === null ? "" : cashier?.name || cashier?.email || (isAr ? "كاشير" : "Cashier"),
     customerName: receiptFromServer.guestName || "",
@@ -271,7 +271,7 @@ export async function buildEscPosReceipt(data, settings) {
   const L = data.labels || getInvoiceLabels(data.lang === "ar");
 
   const money = (n) =>
-    `${Number(n).toLocaleString(data.lang === "ar" ? "ar-SD" : "en-US", { maximumFractionDigits: 2 })} ${data.currency}`;
+    `${Number(n).toLocaleString(data.lang === "ar" ? "ar-SD-u-nu-latn" : "en-US", { maximumFractionDigits: 2 })} ${data.currency}`;
 
   printer.initialize();
   if (settings.showLogo !== false && data.storeLogo) {
@@ -423,7 +423,7 @@ export async function buildEscPosReceipt(data, settings) {
 export function buildReceiptInnerHtml(data, { paper = "thermal", paperWidth = "80" } = {}) {
   const L = data.labels || getInvoiceLabels(data.lang === "ar");
   const money = (n) =>
-    `${Number(n).toLocaleString(data.lang === "ar" ? "ar-SD" : "en-US", { maximumFractionDigits: 2 })} ${data.currency}`;
+    `${Number(n).toLocaleString(data.lang === "ar" ? "ar-SD-u-nu-latn" : "en-US", { maximumFractionDigits: 2 })} ${data.currency}`;
 
   if (paper === "a4") {
     const rows = (data.items || [])

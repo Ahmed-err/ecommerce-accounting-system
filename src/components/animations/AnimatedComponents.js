@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 const noMotion = { initial: {}, animate: {}, exit: {} };
 
@@ -52,7 +52,7 @@ export const staggerItem = {
 export function AnimatedSection({ children, className = "", delay = 0 }) {
   const prefersReduced = useReducedMotion();
   return (
-    <motion.div
+    <m.div
       initial={prefersReduced ? {} : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -60,14 +60,14 @@ export function AnimatedSection({ children, className = "", delay = 0 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function AnimatedCard({ children, className = "", index = 0 }) {
   const prefersReduced = useReducedMotion();
   return (
-    <motion.div
+    <m.div
       initial={prefersReduced ? {} : { opacity: 0, y: 30, scale: 0.95 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -80,13 +80,13 @@ export function AnimatedCard({ children, className = "", index = 0 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function AnimatedText({ children, className = "", delay = 0 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -94,7 +94,7 @@ export function AnimatedText({ children, className = "", delay = 0 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -110,7 +110,7 @@ export function FadeIn({ children, className = "", delay = 0, direction = "up" }
   const { x, y } = directions[direction];
   
   return (
-    <motion.div
+    <m.div
       initial={prefersReduced ? {} : { opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true }}
@@ -118,13 +118,13 @@ export function FadeIn({ children, className = "", delay = 0, direction = "up" }
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function StaggerContainer({ children, className = "" }) {
   return (
-    <motion.div
+    <m.div
       initial="initial"
       whileInView="animate"
       viewport={{ once: true, margin: "-50px" }}
@@ -132,36 +132,36 @@ export function StaggerContainer({ children, className = "" }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 export function StaggerItem({ children, className = "" }) {
   return (
-    <motion.div variants={staggerItem} className={className}>
+    <m.div variants={staggerItem} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 // Page transition wrapper
 export function PageTransition({ children }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 // Floating animation for decorative elements
 export function FloatingElement({ children, className = "", duration = 3 }) {
   return (
-    <motion.div
+    <m.div
       animate={{
         y: [0, -15, 0],
       }}
@@ -173,14 +173,14 @@ export function FloatingElement({ children, className = "", duration = 3 }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 // Pulse animation for badges/indicators
 export function Pulse({ children, className = "" }) {
   return (
-    <motion.div
+    <m.div
       animate={{
         scale: [1, 1.05, 1],
         opacity: [1, 0.8, 1]
@@ -193,21 +193,21 @@ export function Pulse({ children, className = "" }) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
 // Hover scale effect
 export function HoverScale({ children, className = "", scale = 1.02 }) {
   return (
-    <motion.div
+    <m.div
       whileHover={{ scale }}
       whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.2 }}
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -216,7 +216,7 @@ export function SlideIn({ children, className = "", direction = "left", delay = 
   const x = direction === "left" ? -50 : 50;
   
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -224,6 +224,6 @@ export function SlideIn({ children, className = "", direction = "left", delay = 
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

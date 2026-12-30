@@ -140,17 +140,17 @@ export default function EmployeeForm({ isOpen, onClose, employee }) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesFirstName}</label>
-                <Input name="firstName" value={formData.firstName} onChange={handleChange} required className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} placeholder={lang === 'ar' ? "مثال: أحمد" : "John"} />
+                <Input aria-label={t.employeesFirstName} name="firstName" value={formData.firstName} onChange={handleChange} required className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} placeholder={lang === 'ar' ? "مثال: أحمد" : "John"} />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesLastName}</label>
-                <Input name="lastName" value={formData.lastName} onChange={handleChange} required className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} placeholder={lang === 'ar' ? "مثال: علي" : "Doe"} />
+                <Input aria-label={t.employeesLastName} name="lastName" value={formData.lastName} onChange={handleChange} required className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} placeholder={lang === 'ar' ? "مثال: علي" : "Doe"} />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesEmail}</label>
-                <Input type="email" name="email" value={formData.email} onChange={handleChange} required disabled={isEditing} className={`border-border bg-background disabled:opacity-60 ${isRTL ? "text-right" : "text-left"}`} placeholder="admin@example.com" />
+                <Input aria-label={t.employeesEmail} type="email" name="email" value={formData.email} onChange={handleChange} required disabled={isEditing} className={`border-border bg-background disabled:opacity-60 ${isRTL ? "text-right" : "text-left"}`} placeholder="admin@example.com" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesPhone} <span className="text-xs text-muted-foreground">{t.optional}</span></label>
@@ -177,7 +177,7 @@ export default function EmployeeForm({ isOpen, onClose, employee }) {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesRole}</label>
                 <Select value={formData.role} onValueChange={(val) => setFormData((p) => ({ ...p, role: val }))}>
-                  <SelectTrigger className={`h-12 rounded-xl border-border bg-background ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
+                  <SelectTrigger aria-label={t.employeesRole} className={`h-12 rounded-xl border-border bg-background ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
                     <SelectValue placeholder={t.employeesSelectRole}>
                       {t[ROLE_TEXT[formData.role]?.label] || t.roleCashier}
                     </SelectValue>
@@ -195,7 +195,7 @@ export default function EmployeeForm({ isOpen, onClose, employee }) {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesDept}</label>
                 <Select value={formData.department || "none"} onValueChange={(val) => setFormData((p) => ({ ...p, department: val === "none" ? "" : val }))}>
-                  <SelectTrigger className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
+                  <SelectTrigger aria-label={t.employeesDept} className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
                     <SelectValue placeholder={t.employeesSelectDept}>{formData.department || (lang === 'ar' ? "لاشيء" : "None")}</SelectValue>
                   </SelectTrigger>
                   <SelectContent className={`border-border bg-popover text-popover-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
@@ -214,7 +214,7 @@ export default function EmployeeForm({ isOpen, onClose, employee }) {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">{t.employeesHireDate}</label>
-                <Input type="date" name="hireDate" value={formData.hireDate} onChange={handleChange} className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} />
+                <Input aria-label={t.employeesHireDate} type="date" name="hireDate" value={formData.hireDate} onChange={handleChange} className={`border-border bg-background ${isRTL ? "text-right" : "text-left"}`} />
               </div>
             </div>
           </div>

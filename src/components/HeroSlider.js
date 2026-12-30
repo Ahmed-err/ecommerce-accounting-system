@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "@/components/IntentLink";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage, useT } from "@/context/LanguageContext";
@@ -79,7 +79,7 @@ export default function HeroSlider({ banners }) {
       aria-roledescription="carousel"
     >
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={slide.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -96,7 +96,6 @@ export default function HeroSlider({ banners }) {
             alt={title}
             fill
             priority={current < 2}
-            quality={90}
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -125,7 +124,7 @@ export default function HeroSlider({ banners }) {
               banners.length > 1 && "max-sm:pb-28"
             )}
           >
-            <motion.div
+            <m.div
               initial={reduceMotion ? { opacity: 1 } : { y: 18, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: reduceMotion ? 0 : 0.15, duration: reduceMotion ? 0 : 0.4 }}
@@ -142,12 +141,12 @@ export default function HeroSlider({ banners }) {
               </span>
 
               {/* Title */}
-              <h1
+              <h2
                 className="text-2xl font-black leading-[1.1] tracking-tight text-white xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl"
                 style={{ textShadow: "0 2px 16px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.9)" }}
               >
                 {title}
-              </h1>
+              </h2>
 
               {/* CTAs */}
               <div className="flex flex-wrap gap-2 pt-1 sm:gap-3">
@@ -165,16 +164,16 @@ export default function HeroSlider({ banners }) {
                   </Button>
                 </Link>
               </div>
-            </motion.div>
+            </m.div>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       {/* ── Controls ──────────────────────────────────────────────────────── */}
       {banners.length > 1 && (
         <>
           {/* Dots */}
-          <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-1.5 sm:bottom-6 sm:gap-2">
+          <div className="absolute bottom-2 left-1/2 z-30 flex -translate-x-1/2 sm:bottom-4">
             {banners.map((_, index) => (
               <button
                 key={index}
@@ -183,9 +182,10 @@ export default function HeroSlider({ banners }) {
                 aria-label={`${isRTL ? "الشريحة" : "Slide"} ${index + 1}`}
                 aria-current={current === index ? "true" : undefined}
                 className={cn(
-                  "h-1.5 rounded-full transition-all duration-500 sm:h-2",
+                  // The clear border keeps the dot small but gives a finger 24px to hit.
+                  "box-content h-1.5 rounded-full border-[9px] border-transparent bg-clip-padding transition-all duration-500 sm:h-2",
                   current === index
-                    ? "w-7 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.4)] sm:w-9"
+                    ? "w-7 bg-amber-400 sm:w-9"
                     : "w-1.5 bg-white/40 hover:bg-white/70 sm:w-2"
                 )}
               />

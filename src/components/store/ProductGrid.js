@@ -97,7 +97,7 @@ function FilterOption({ active, onClick, child, children, count }) {
       )}
     >
       <span>{children}</span>
-      {count !== undefined && <span className="shrink-0 text-xs font-normal text-muted-foreground/70">{count}</span>}
+      {count !== undefined && <span className="shrink-0 text-xs font-normal text-muted-foreground">{count}</span>}
     </button>
   );
 }

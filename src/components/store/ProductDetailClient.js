@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "@/components/IntentLink";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
   ShoppingCart,
@@ -414,7 +414,7 @@ export default function ProductDetailClient({
               {images.length > 0 ? (
                 <div className="relative h-full w-full overflow-hidden">
                   <AnimatePresence mode="wait">
-                    <motion.div
+                    <m.div
                       key={activeImageIndex}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -433,7 +433,7 @@ export default function ProductDetailClient({
                           />
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   </AnimatePresence>
                 </div>
               ) : (

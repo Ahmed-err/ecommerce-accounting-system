@@ -236,7 +236,7 @@ export default function EmployeeTable({ initialEmployees, total, departments, se
       </ul>
 
       {/* Table */}
-      <div className="hidden flex-1 overflow-x-auto sm:block">
+      <div tabIndex={0} className="hidden flex-1 overflow-x-auto sm:block">
         <table className={`w-full min-w-[900px] text-sm text-foreground ${isRTL ? "text-right" : "text-left"}`}>
           <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
             <tr>

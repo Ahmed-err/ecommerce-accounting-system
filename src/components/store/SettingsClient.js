@@ -120,17 +120,17 @@ export default function SettingsClient({ user }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-3">
               <label className="text-sm font-bold text-muted-foreground uppercase tracking-widest px-1">{t.employeesFirstName}</label>
-              <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} required className={inputClass()} />
+              <input aria-label={t.employeesFirstName} type="text" name="firstName" value={formData.firstName} onChange={handleChange} required className={inputClass()} />
             </div>
             <div className="space-y-3">
               <label className="text-sm font-bold text-muted-foreground uppercase tracking-widest px-1">{t.employeesLastName}</label>
-              <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} required className={inputClass()} />
+              <input aria-label={t.employeesLastName} type="text" name="lastName" value={formData.lastName} onChange={handleChange} required className={inputClass()} />
             </div>
             <div className="space-y-3">
               <label className="text-sm font-bold text-muted-foreground uppercase tracking-widest px-1">
                 {lang === "ar" ? "رقم الهاتف" : "Phone Number"}
               </label>
-              <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+249..." className={inputClass("regular-nums")} />
+              <input aria-label={lang === "ar" ? "رقم الهاتف" : "Phone Number"} type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+249..." className={inputClass("regular-nums")} />
             </div>
             <div className="space-y-3">
               <label className="text-sm font-bold text-muted-foreground uppercase tracking-widest px-1 flex items-center gap-2">

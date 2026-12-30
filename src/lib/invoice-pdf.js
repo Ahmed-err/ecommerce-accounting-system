@@ -1,7 +1,8 @@
 // The standalone build carries its font data inside, so the PDF works wherever the app runs,
 // even when the build output leaves out src/fonts.
 import PDFDocument from "pdfkit/js/pdfkit.standalone.js";
-import arabicFont from "@/fonts/noto-sans-arabic-base64";
+import { cairoBold, cairoRegular } from "@/fonts/cairo-base64";
+import { drawText } from "@/lib/pdf-text";
 
 /**
  * Server-only: A4 invoice PDF aligned with the admin / customer invoice view.
@@ -14,10 +15,11 @@ export function generateInvoicePdfBuffer(receipt) {
 
   const doc = new PDFDocument({ size: "A4", margin: 48, bufferPages: true });
 
-  const isArabic = lang === "ar";
-  if (isArabic) doc.registerFont("InvBody", Buffer.from(arabicFont, "base64"));
-  const body = isArabic ? "InvBody" : "Helvetica";
-  const bold = isArabic ? "InvBody" : "Helvetica-Bold";
+  // Both languages use the same font: an English invoice can still hold Arabic names.
+  const body = "InvBody";
+  const bold = "InvBold";
+  doc.registerFont(body, Buffer.from(cairoRegular, "base64"));
+  doc.registerFont(bold, Buffer.from(cairoBold, "base64"));
 
   doc.on("data", (c) => chunks.push(c));
 
@@ -26,8 +28,9 @@ export function generateInvoicePdfBuffer(receipt) {
     doc.once("error", reject);
   });
 
+  // The invisible isolates keep "3,500 SDG" together inside an Arabic line.
   const money = (n) =>
-    `${Number(n).toLocaleString(lang === "ar" ? "ar-SD" : "en-US", { maximumFractionDigits: 2 })} ${receipt.currency}`;
+    `\u2068${Number(n).toLocaleString(lang === "ar" ? "ar-SD-u-nu-latn" : "en-US", { maximumFractionDigits: 2 })} ${receipt.currency}\u2069`;
 
   const { left, width: pageInnerW } = { left: doc.page.margins.left, width: doc.page.width - doc.page.margins.left - doc.page.margins.right };
   const right = left + pageInnerW;
@@ -35,11 +38,10 @@ export function generateInvoicePdfBuffer(receipt) {
   const textBlock = (text, opts = {}) => {
     const { size = 9, color = "#111827", font = body, align = isRTL ? "right" : "left", width = pageInnerW } = opts;
     doc.font(font).fontSize(size).fillColor(color);
-    const x = align === "right" ? right - width : left;
-    doc.text(text || "", x, doc.y, { width, align });
+    const x = opts.x ?? (align === "right" ? right - width : left);
+    drawText(doc, text || "", { x, width, align, dir: opts.dir ?? (isRTL ? "rtl" : "ltr") });
   };
 
-  doc.font(bold).fontSize(22).fillColor("#0f172a");
   textBlock(receipt.storeName || "—", { size: 22, font: bold, align: isRTL ? "right" : "left" });
 
   doc.moveDown(0.3);
@@ -110,45 +112,42 @@ export function generateInvoicePdfBuffer(receipt) {
   doc.moveTo(left, doc.y).lineTo(right, doc.y).strokeColor("#cbd5e1").lineWidth(0.5).stroke();
   doc.moveDown(0.4);
 
-  doc.font(body).fontSize(9).fillColor("#0f172a");
   for (const it of receipt.items || []) {
-    const lineStr = `${it.name}${it.sku ? ` · ${L.sku} ${it.sku}` : ""}\n${it.qty} × ${money(it.unitPrice)} → ${money(it.subtotal)}`;
+    const lineStr = `${it.name}${it.sku ? ` · ${L.sku} ${it.sku}` : ""}\n${it.qty} × ${money(it.unitPrice)} = ${money(it.subtotal)}`;
+    if (doc.y > doc.page.height - 100) doc.addPage();
     textBlock(lineStr, { size: 9 });
     doc.moveDown(0.35);
-    if (doc.y > doc.page.height - 160) {
-      doc.addPage();
-    }
   }
 
   doc.moveDown(0.4);
   doc.moveTo(left, doc.y).lineTo(right, doc.y).strokeColor("#e2e8f0").lineWidth(1).stroke();
   doc.moveDown(0.5);
 
+  // Keep the totals, payment method, QR code and footer together.
+  if (doc.y > doc.page.height - (receipt.qrImage ? 310 : 200)) doc.addPage();
   const totX = isRTL ? left : right - 220;
   const totW = 220;
-  doc.font(body).fontSize(9).fillColor("#334155");
-  doc.text(`${L.subtotal}: ${money(receipt.subtotal)}`, totX, doc.y, { width: totW, align: "right" });
+  const totalLine = (text, opts) => textBlock(text, { color: "#334155", x: totX, width: totW, align: "right", ...opts });
+  totalLine(`${L.subtotal}: ${money(receipt.subtotal)}`);
   doc.moveDown(0.3);
   if (receipt.discount > 0) {
-    doc.text(`${L.discount}: −${money(receipt.discount)}`, totX, doc.y, { width: totW, align: "right" });
+    totalLine(`${L.discount}: −${money(receipt.discount)}`);
     doc.moveDown(0.3);
   }
   if (receipt.shipping > 0) {
-    doc.text(`${L.shipping}: ${money(receipt.shipping)}`, totX, doc.y, { width: totW, align: "right" });
+    totalLine(`${L.shipping}: ${money(receipt.shipping)}`);
     doc.moveDown(0.3);
   }
   if (receipt.tax > 0) {
     const taxL =
       receipt.taxPercent != null ? `${receipt.taxLabel} (${receipt.taxPercent}%)` : receipt.taxLabel;
-    doc.text(`${taxL}: ${money(receipt.tax)}`, totX, doc.y, { width: totW, align: "right" });
+    totalLine(`${taxL}: ${money(receipt.tax)}`);
     doc.moveDown(0.3);
   }
 
-  doc.font(bold).fontSize(12).fillColor("#0f172a");
-  doc.text(`${L.total}: ${money(receipt.total)}`, totX, doc.y, { width: totW, align: "right" });
+  totalLine(`${L.total}: ${money(receipt.total)}`, { font: bold, size: 12, color: "#0f172a" });
   doc.moveDown(0.6);
 
-  doc.font(body).fontSize(9).fillColor("#334155");
   textBlock(`${L.payment}: ${receipt.paymentMethod}`, { size: 9 });
 
   if (receipt.qrImage && String(receipt.qrImage).startsWith("data:image")) {
@@ -168,17 +167,12 @@ export function generateInvoicePdfBuffer(receipt) {
   }
 
   doc.moveDown(0.8);
-  doc.font(body).fontSize(8).fillColor("#64748b");
+  const footer = { size: 8, color: "#64748b" };
   if (receipt.footerTextAr) {
-    doc.text(receipt.footerTextAr, left, doc.y, {
-      width: pageInnerW,
-      align: lang === "ar" ? "right" : "center",
-    });
+    textBlock(receipt.footerTextAr, { ...footer, dir: "rtl", align: isRTL ? "right" : "center" });
     doc.moveDown(0.2);
   }
-  if (receipt.footerTextEn) {
-    doc.text(receipt.footerTextEn, left, doc.y, { width: pageInnerW, align: "left" });
-  }
+  if (receipt.footerTextEn) textBlock(receipt.footerTextEn, { ...footer, dir: "ltr", align: "left" });
 
   doc.end();
   return done;

@@ -3,6 +3,7 @@
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
+import MotionFeatures from "@/components/motion/MotionFeatures";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 
 function AppToaster() {
@@ -34,7 +35,7 @@ export function Providers({ children, lang, branding, dictionary }) {
         enableColorScheme
       >
         <LanguageProvider initialLang={lang} branding={branding} dictionary={dictionary}>
-          {children}
+          <MotionFeatures>{children}</MotionFeatures>
           <AppToaster />
         </LanguageProvider>
       </ThemeProvider>

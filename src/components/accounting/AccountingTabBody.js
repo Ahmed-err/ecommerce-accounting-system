@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ResponsiveContainer,
   BarChart,
@@ -198,7 +198,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
               color: "sky",
             },
           ].map((card, i) => (
-            <motion.div
+            <m.div
               key={card.key}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -226,7 +226,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
               <div className={`mt-3 ${isRTL ? "text-right" : "text-left"}`}>
                 <Delta type={card.dType} pct={card.delta} t={t} isRTL={isRTL} />
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
@@ -482,7 +482,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
             </ResponsiveContainer>
           </div>
         </div>
-        <div className="overflow-x-auto rounded-2xl border border-border">
+        <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-border">
           <table className={`w-full min-w-[640px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
             <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
               <tr>
@@ -557,7 +557,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
 
         <section>
           <h3 className="mb-3 text-sm font-semibold text-foreground">{t.accInvoicesLedger}</h3>
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-border">
             <table className={`w-full min-w-[720px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
               <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
                 <tr>
@@ -617,7 +617,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
 
         <section>
           <h3 className="mb-3 text-sm font-semibold text-foreground">{t.accInvoicesSales}</h3>
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div tabIndex={0} className="overflow-x-auto rounded-2xl border border-border">
             <table className={`w-full min-w-[640px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
               <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
                 <tr>
@@ -705,7 +705,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 overflow-x-auto rounded-2xl border border-border">
+          <div tabIndex={0} className="lg:col-span-2 overflow-x-auto rounded-2xl border border-border">
             <table className={`w-full min-w-[800px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
               <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
                 <tr>
@@ -713,6 +713,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
                     <th className="px-3 py-3 w-10">
                       <input
                         type="checkbox"
+                        aria-label={t.accSelectAll}
                         className="rounded border-border"
                         onChange={(e) => {
                           if (e.target.checked) setSelected(new Set((expenses?.rows || []).filter((x) => x.editable).map((x) => x.id)));
@@ -735,7 +736,7 @@ export function AccountingTabBody({ tab, data, t, lang, isRTL, permissions, onRe
                     {permissions.canBulkDelete && (
                       <td className="px-3 py-2">
                         {r.editable ? (
-                          <input type="checkbox" checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="rounded border-border" />
+                          <input type="checkbox" aria-label={r.description || r.category} checked={selected.has(r.id)} onChange={() => toggle(r.id)} className="rounded border-border" />
                         ) : null}
                       </td>
                     )}
@@ -967,7 +968,7 @@ function DataTable({ title, rows, total, cols, t, lang, isRTL, actions, extra })
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         {extra}
       </div>
-      <div className="overflow-x-auto">
+      <div tabIndex={0} className="overflow-x-auto">
         <table className={`w-full min-w-[480px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
           <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
             <tr>
@@ -1049,9 +1050,9 @@ function ExpenseDialog({ open, onOpenChange, t, lang, isRTL, form, setForm, onSa
           <DialogTitle>{t.accAddExpense}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-3 sm:py-4">
-          <Input type="date" value={form.date} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} className="bg-background border-border" />
+          <Input type="date" aria-label={t.accountingDate} value={form.date} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} className="bg-background border-border" />
           <Select value={form.category} onValueChange={(v) => setForm((f) => ({ ...f, category: v }))}>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger aria-label={t.accountingCategory} className="bg-background border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-background border-border text-foreground">
@@ -1066,7 +1067,7 @@ function ExpenseDialog({ open, onOpenChange, t, lang, isRTL, form, setForm, onSa
           <Input placeholder={t.accountingColDesc} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} className="bg-background border-border" />
           <Input placeholder={t.accNotes} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} className="bg-background border-border" />
           <Select value={form.paymentMethod} onValueChange={(v) => setForm((f) => ({ ...f, paymentMethod: v }))}>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger aria-label={t.accFilterPayment} className="bg-background border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-background border-border text-foreground">
@@ -1139,7 +1140,7 @@ function InvoiceDialog({ open, onOpenChange, form, setForm, t, isRTL, onSaved })
         </DialogHeader>
         <div className="space-y-4 py-3 sm:py-4">
           <Select value={form.direction} onValueChange={(v) => setForm((f) => ({ ...f, direction: v }))}>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger aria-label={t.accFilterDirection} className="bg-background border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-background border-border text-foreground">
@@ -1150,7 +1151,7 @@ function InvoiceDialog({ open, onOpenChange, form, setForm, t, isRTL, onSaved })
           <Input placeholder={t.accColParty} value={form.partyName} onChange={(e) => setForm((f) => ({ ...f, partyName: e.target.value }))} className="bg-background border-border" />
           <Input placeholder={t.authPhone} type="tel" dir="ltr" value={form.partyPhone || ""} onChange={(e) => setForm((f) => ({ ...f, partyPhone: e.target.value }))} className="bg-background border-border" />
           <Input placeholder={t.accountingColAmount} type="number" step="0.01" value={form.amount} onChange={(e) => setForm((f) => ({ ...f, amount: e.target.value }))} className="bg-background border-border tabular-nums" dir="ltr" />
-          <Input type="date" value={form.dueDate} onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))} className="bg-background border-border" />
+          <Input type="date" aria-label={t.suppliersColDue} value={form.dueDate} onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))} className="bg-background border-border" />
           <textarea placeholder={t.accNotes} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} className="w-full min-h-[80px] rounded-md bg-background border border-border px-3 py-2.5 text-sm" />
         </div>
         <DialogFooter

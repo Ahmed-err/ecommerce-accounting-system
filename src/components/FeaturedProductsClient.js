@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import ProductCard from "@/components/store/ProductCard";
 import { ArrowRight } from "lucide-react";
 import { useLanguage, useT } from "@/context/LanguageContext";
@@ -24,7 +24,7 @@ export function FeaturedProductsClient({ products, lang: initialLang }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* === SECTION HEADER === */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -36,8 +36,8 @@ export function FeaturedProductsClient({ products, lang: initialLang }) {
             <p className="text-muted-foreground text-lg">
               {t.featuredProductsDesc}
             </p>
-          </motion.div>
-          <motion.div
+          </m.div>
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -50,11 +50,11 @@ export function FeaturedProductsClient({ products, lang: initialLang }) {
               {t.viewAllProducts}
               <ArrowRight className={`h-4 w-4 group-hover:translate-x-1 transition-transform ${isRTL ? 'rotate-180' : ''}`} />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* === PRODUCTS GRID === */}
-        <motion.div 
+        <m.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -64,7 +64,7 @@ export function FeaturedProductsClient({ products, lang: initialLang }) {
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

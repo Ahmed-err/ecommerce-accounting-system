@@ -121,7 +121,7 @@ export default function InventoryStockSection({
 
       <div className="flex flex-wrap items-center gap-2">
         <Select value={mType || "all"} onValueChange={(v) => { setMPage(1); setMType(v === "all" ? "" : v); }}>
-          <SelectTrigger className="h-9 w-40 border-border bg-background text-foreground">
+          <SelectTrigger aria-label={t.inventoryFilterMovementType} className="h-9 w-40 border-border bg-background text-foreground">
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="border-border bg-popover text-popover-foreground">
@@ -132,7 +132,7 @@ export default function InventoryStockSection({
         </Select>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div tabIndex={0} className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full min-w-[640px] text-sm text-foreground">
           <thead className="border-b border-border bg-muted/50 text-xs uppercase text-muted-foreground">
             <tr>
@@ -160,7 +160,7 @@ export default function InventoryStockSection({
               movements.map((m) => (
                 <tr key={m.id} className="hover:bg-muted/40">
                   <td className="regular-nums px-3 py-2 text-xs text-muted-foreground">
-                    {new Date(m.createdAt).toLocaleString(lang === "ar" ? "ar-SD" : "en-GB")}
+                    {new Date(m.createdAt).toLocaleString(lang === "ar" ? "ar-SD-u-nu-latn" : "en-GB")}
                   </td>
                   <td className="px-3 py-2">
                     <span
@@ -302,7 +302,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
         <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-5">
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventorySearchPlaceholder}</label>
-            <Input
+            <Input aria-label={t.inventorySearchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="border-border bg-background"
@@ -315,7 +315,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
               value={productId || null}
               onValueChange={(v) => setProductId(typeof v === "string" ? v : "")}
             >
-              <SelectTrigger className="border-border bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
+              <SelectTrigger aria-label={t.inventorySelectProduct} className="border-border bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectValue placeholder="—" />
               </SelectTrigger>
               <SelectContent className="z-[100] max-h-56 border-border bg-popover text-popover-foreground">
@@ -330,7 +330,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground">{t.inventoryColStock}</label>
-              <Input
+              <Input aria-label={t.inventoryColStock}
                 type="number"
                 min={1}
                 value={qty}
@@ -340,7 +340,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
             </div>
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground">{t.inventoryUnitCost}</label>
-              <Input
+              <Input aria-label={t.inventoryUnitCost}
                 type="number"
                 step="0.01"
                 value={unitCost}
@@ -357,7 +357,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
               value={supplierId || "none"}
               onValueChange={(v) => setSupplierId(v === "none" ? "" : v)}
             >
-              <SelectTrigger className="border-border bg-background text-foreground">
+              <SelectTrigger aria-label={t.inventorySupplier} className="border-border bg-background text-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="z-[100] border-border bg-popover text-popover-foreground">
@@ -372,7 +372,7 @@ function StockDialogReceive({ open, onOpenChange, suppliers, onDone }) {
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventoryNotes}</label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} className="border-border bg-background" />
+            <Input aria-label={t.inventoryNotes} value={notes} onChange={(e) => setNotes(e.target.value)} className="border-border bg-background" />
           </div>
         </div>
         <DialogFooter className={cn("border-t border-border bg-muted/30 px-4 py-3 sm:px-6", isRTL && "sm:flex-row-reverse")}>
@@ -453,7 +453,7 @@ function StockDialogIssue({ open, onOpenChange, onDone }) {
         <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-5">
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventorySearchPlaceholder}</label>
-            <Input
+            <Input aria-label={t.inventorySearchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="border-border bg-background"
@@ -466,7 +466,7 @@ function StockDialogIssue({ open, onOpenChange, onDone }) {
               value={productId || null}
               onValueChange={(v) => setProductId(typeof v === "string" ? v : "")}
             >
-              <SelectTrigger className="border-border bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
+              <SelectTrigger aria-label={t.inventorySelectProduct} className="border-border bg-background text-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectValue placeholder="—" />
               </SelectTrigger>
               <SelectContent className="z-[100] max-h-56 border-border bg-popover text-popover-foreground">
@@ -480,7 +480,7 @@ function StockDialogIssue({ open, onOpenChange, onDone }) {
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventoryColStock}</label>
-            <Input
+            <Input aria-label={t.inventoryColStock}
               type="number"
               min={1}
               value={qty}
@@ -490,11 +490,11 @@ function StockDialogIssue({ open, onOpenChange, onDone }) {
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventoryReason}</label>
-            <Input value={reason} onChange={(e) => setReason(e.target.value)} className="border-border bg-background" />
+            <Input aria-label={t.inventoryReason} value={reason} onChange={(e) => setReason(e.target.value)} className="border-border bg-background" />
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">{t.inventoryNotes}</label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} className="border-border bg-background" />
+            <Input aria-label={t.inventoryNotes} value={notes} onChange={(e) => setNotes(e.target.value)} className="border-border bg-background" />
           </div>
         </div>
         <DialogFooter className={cn("border-t border-border bg-muted/30 px-4 py-3 sm:px-6", isRTL && "sm:flex-row-reverse")}>

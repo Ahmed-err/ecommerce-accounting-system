@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { useTheme } from "next-themes";
 import { useSession, signIn, signOut } from "next-auth/react";
@@ -320,7 +320,7 @@ export default function AccountSettingsClient({
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={activeTab}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -366,15 +366,15 @@ export default function AccountSettingsClient({
                 <form onSubmit={handleSaveProfile} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label className="text-sm text-muted-foreground">{t.employeesFirstName}</label>
-                    <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                    <Input aria-label={t.employeesFirstName} value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm text-muted-foreground">{t.employeesLastName}</label>
-                    <Input value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                    <Input aria-label={t.employeesLastName} value={lastName} onChange={(e) => setLastName(e.target.value)} required />
                   </div>
                   <div className="space-y-2 sm:col-span-2">
                     <label className="text-sm text-muted-foreground">{t.email}</label>
-                    <Input value={user?.email || ""} disabled className="opacity-70" />
+                    <Input aria-label={t.email} value={user?.email || ""} disabled className="opacity-70" />
                     {hasOAuth && (
                       <p className="text-xs text-muted-foreground">{t.accountEmailReadOnly}</p>
                     )}
@@ -390,7 +390,7 @@ export default function AccountSettingsClient({
                       onValueChange={(v) => setGender(v === "none" ? "" : v)}
                       items={{ none: "—", male: t.accountGenderMale, female: t.accountGenderFemale, other: t.accountGenderOther }}
                     >
-                      <SelectTrigger className="w-full">
+                      <SelectTrigger aria-label={t.accountGender} className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -403,7 +403,7 @@ export default function AccountSettingsClient({
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm text-muted-foreground">{t.accountDob}</label>
-                    <Input type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
+                    <Input aria-label={t.accountDob} type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
                   </div>
                   <div className="sm:col-span-2">
                     <Button type="submit" disabled={profileSaving} className="bg-amber-500 text-black hover:bg-amber-600">
@@ -599,7 +599,7 @@ export default function AccountSettingsClient({
                 </label>
                 <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
                   <span className="text-sm font-medium">{t.accountNotifyMasterOff}</span>
-                  <input
+                  <input aria-label={t.accountNotifyMasterOff}
                     type="checkbox"
                     className="h-5 w-5 accent-amber-500"
                     checked={!!notify.marketingUnsubscribed}
@@ -651,7 +651,7 @@ export default function AccountSettingsClient({
                   <div className="space-y-2">
                     <label className="text-sm text-muted-foreground">{t.language}</label>
                     <Select value={prefLanguage} onValueChange={setPrefLanguage} items={{ ar: "العربية", en: "English" }}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger aria-label={t.language}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="ar">العربية</SelectItem>
                         <SelectItem value="en">English</SelectItem>
@@ -665,7 +665,7 @@ export default function AccountSettingsClient({
                       onValueChange={setPrefThemeLocal}
                       items={{ light: t.themeLight, dark: t.themeDark, system: t.themeSystem }}
                     >
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger aria-label={t.appearance}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="light">{t.themeLight}</SelectItem>
                         <SelectItem value="dark">{t.themeDark}</SelectItem>
@@ -680,7 +680,7 @@ export default function AccountSettingsClient({
               </CardContent>
             </Card>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       <Dialog open={addrOpen} onOpenChange={setAddrOpen}>
@@ -693,7 +693,7 @@ export default function AccountSettingsClient({
             <Input placeholder={t.fullName} value={addrForm.fullName} onChange={(e) => setAddrForm((f) => ({ ...f, fullName: e.target.value }))} required />
             <Input placeholder={t.phoneRequiredLabel} value={addrForm.phone} onChange={(e) => setAddrForm((f) => ({ ...f, phone: e.target.value }))} />
             <Select value={addrForm.governorate} onValueChange={(v) => setAddrForm((f) => ({ ...f, governorate: v }))}>
-              <SelectTrigger><SelectValue placeholder={t.accountAddressGovernorate} /></SelectTrigger>
+              <SelectTrigger aria-label={t.accountAddressGovernorate}><SelectValue placeholder={t.accountAddressGovernorate} /></SelectTrigger>
               <SelectContent>
                 {SUDAN_CITIES.map((c) => (
                   <SelectItem key={c.name} value={c.name}>{lang === "ar" ? c.arName : c.name}</SelectItem>

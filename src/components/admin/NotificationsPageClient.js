@@ -6,8 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLanguage } from "@/context/LanguageContext";
 
+const TYPES = [
+  ["all", "الكل", "All"],
+  ["NEW_ORDER", "طلب جديد", "New order"],
+  ["LOW_STOCK", "مخزون منخفض", "Low stock"],
+  ["NEW_REVIEW", "تقييم جديد", "New review"],
+  ["NEW_MESSAGE", "رسالة جديدة", "New message"],
+  ["ORDER_STATUS", "حالة طلب", "Order status"],
+  ["NEW_USER", "عميل جديد", "New customer"],
+];
+
 export default function NotificationsPageClient() {
   const { lang, isRTL } = useLanguage();
+  const isAr = lang === "ar";
   const [rows, setRows] = useState([]);
   const [type, setType] = useState("all");
   const [read, setRead] = useState("all");
@@ -52,37 +63,35 @@ export default function NotificationsPageClient() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex min-w-0 flex-1 flex-wrap items-end gap-3">
             <Select value={type} onValueChange={setType}>
-              <SelectTrigger className="h-10 w-full min-w-[10rem] bg-background border-border text-foreground sm:w-[11rem]">
+              <SelectTrigger aria-label={isAr ? "نوع الإشعار" : "Notification type"} className="h-10 w-full min-w-[10rem] bg-background border-border text-foreground sm:w-[11rem]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground">
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="NEW_ORDER">NEW_ORDER</SelectItem>
-                <SelectItem value="LOW_STOCK">LOW_STOCK</SelectItem>
-                <SelectItem value="NEW_REVIEW">NEW_REVIEW</SelectItem>
-                <SelectItem value="NEW_MESSAGE">NEW_MESSAGE</SelectItem>
-                <SelectItem value="ORDER_STATUS">ORDER_STATUS</SelectItem>
-                <SelectItem value="NEW_USER">NEW_USER</SelectItem>
+                {TYPES.map(([value, ar, en]) => (
+                  <SelectItem key={value} value={value}>{isAr ? ar : en}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <Select value={read} onValueChange={setRead}>
-              <SelectTrigger className="h-10 w-full min-w-[9rem] bg-background border-border text-foreground sm:w-[10rem]">
+              <SelectTrigger aria-label={isAr ? "حالة القراءة" : "Read status"} className="h-10 w-full min-w-[9rem] bg-background border-border text-foreground sm:w-[10rem]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground">
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="unread">Unread</SelectItem>
-                <SelectItem value="read">Read</SelectItem>
+                <SelectItem value="all">{isAr ? "الكل" : "All"}</SelectItem>
+                <SelectItem value="unread">{isAr ? "غير مقروء" : "Unread"}</SelectItem>
+                <SelectItem value="read">{isAr ? "مقروء" : "Read"}</SelectItem>
               </SelectContent>
             </Select>
             <input
               type="date"
+              aria-label={isAr ? "من تاريخ" : "From date"}
               value={from}
               onChange={(e) => setFrom(e.target.value)}
               className="h-10 w-full min-w-[10rem] rounded-md border border-border bg-background px-3 py-2 text-foreground sm:w-auto"
             />
             <input
               type="date"
+              aria-label={isAr ? "إلى تاريخ" : "To date"}
               value={to}
               onChange={(e) => setTo(e.target.value)}
               className="h-10 w-full min-w-[10rem] rounded-md border border-border bg-background px-3 py-2 text-foreground sm:w-auto"

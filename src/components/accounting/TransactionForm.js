@@ -172,7 +172,7 @@ export default function TransactionForm({ isOpen, onClose, transaction }) {
           {/* Description */}
           <div className="space-y-2">
             <label className="text-sm font-medium text-foreground">{t.accountingDesc}</label>
-            <Input
+            <Input aria-label={t.accountingDesc}
               name="description"
               value={formData.description}
               onChange={handleChange}
@@ -189,7 +189,7 @@ export default function TransactionForm({ isOpen, onClose, transaction }) {
               value={formData.category}
               onValueChange={(val) => setFormData((p) => ({ ...p, category: val }))}
             >
-              <SelectTrigger className={`border-border bg-background text-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
+              <SelectTrigger aria-label={t.accountingCategory} className={`border-border bg-background text-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
                 <SelectValue placeholder={t.accountingSelectCategory} />
               </SelectTrigger>
               <SelectContent className={`border-border bg-popover text-popover-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
@@ -217,7 +217,7 @@ export default function TransactionForm({ isOpen, onClose, transaction }) {
           {/* Date */}
           <div className="space-y-2">
             <label className="text-sm font-medium text-foreground">{t.accountingDate}</label>
-            <Input
+            <Input aria-label={t.accountingDate}
               type="date"
               name="date"
               value={formData.date}
@@ -235,7 +235,7 @@ export default function TransactionForm({ isOpen, onClose, transaction }) {
                   value={formData.paymentMethod || "CASH"}
                   onValueChange={(val) => setFormData((p) => ({ ...p, paymentMethod: val }))}
                 >
-                  <SelectTrigger className={`border-border bg-background text-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
+                  <SelectTrigger aria-label={t.accFilterPayment} className={`border-border bg-background text-foreground ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="border-border bg-popover text-popover-foreground">

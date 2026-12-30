@@ -32,7 +32,7 @@ const ORIGIN_COLORS = { LOCAL: "#16a34a", IMPORTED: "#2563eb" };
 function fmtMonth(d, lang) {
   if (!d) return "";
   const date = new Date(d);
-  return date.toLocaleDateString(lang === "ar" ? "ar-SD" : "en-GB", {
+  return date.toLocaleDateString(lang === "ar" ? "ar-SD-u-nu-latn" : "en-GB", {
     month: "short",
     year: "2-digit",
   });

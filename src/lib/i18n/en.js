@@ -676,6 +676,7 @@ const dictionary = {
   "accRangeMonth": "This month",
   "accRangeCustom": "Custom",
   "accFrom": "From",
+  "accPeriod": "Period",
   "accTo": "To",
   "accApplyRange": "Apply",
   "accKpiRevenue": "Total revenue",

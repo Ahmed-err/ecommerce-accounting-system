@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useTransition, useRef } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { getAccountingTabData } from "@/app/actions/accounting";
 import { cn } from "@/lib/utils";
@@ -132,7 +132,7 @@ export default function AccountingModuleClient({ initialTab, initialPayload, per
 
         <div className="flex flex-wrap items-end gap-2 rounded-xl border border-border bg-card/60 p-3">
           <Select value={rangePreset} onValueChange={setRangePreset}>
-            <SelectTrigger className="h-9 w-[140px] bg-background border-border text-foreground">
+            <SelectTrigger aria-label={t.accPeriod} className="h-9 w-[140px] bg-background border-border text-foreground">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-popover border-border text-popover-foreground">
@@ -146,17 +146,17 @@ export default function AccountingModuleClient({ initialTab, initialPayload, per
             <>
               <div className="flex flex-col gap-1">
                 <span className="text-[10px] text-muted-foreground">{t.accFrom}</span>
-                <Input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-9 w-[140px] bg-background border-border text-foreground" />
+                <Input type="date" aria-label={t.accFrom} value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} className="h-9 w-[140px] bg-background border-border text-foreground" />
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-[10px] text-muted-foreground">{t.accTo}</span>
-                <Input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-9 w-[140px] bg-background border-border text-foreground" />
+                <Input type="date" aria-label={t.accTo} value={customTo} onChange={(e) => setCustomTo(e.target.value)} className="h-9 w-[140px] bg-background border-border text-foreground" />
               </div>
             </>
           )}
           {tab === "pl" && (
             <Select value={plGranularity} onValueChange={setPlGranularity}>
-              <SelectTrigger className="h-9 w-[140px] bg-background border-border text-foreground">
+              <SelectTrigger aria-label={t.accPeriod} className="h-9 w-[140px] bg-background border-border text-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground">
@@ -181,7 +181,7 @@ export default function AccountingModuleClient({ initialTab, initialPayload, per
           {t.loading}
         </div>
       ) : (
-        <motion.div id="accounting-tab-print" key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+        <m.div id="accounting-tab-print" key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
           <AccountingTabBody
             tab={tab}
             data={currentData}
@@ -191,7 +191,7 @@ export default function AccountingModuleClient({ initialTab, initialPayload, per
             permissions={permissions}
             onRefresh={refresh}
           />
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

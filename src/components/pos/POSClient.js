@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useSession } from "next-auth/react";
 import { useLanguage, useT } from "@/context/LanguageContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -49,7 +49,7 @@ function ProductCard({ product, onAdd, t, isArabic }) {
   const name = displayName(product, isArabic);
   
   return (
-    <motion.button
+    <m.button
       whileHover={!outOfStock ? { scale: 1.02, y: -2 } : {}}
       whileActive={!outOfStock ? { scale: 0.98 } : {}}
       onClick={() => !outOfStock && onAdd(product)}
@@ -122,14 +122,14 @@ function ProductCard({ product, onAdd, t, isArabic }) {
           </div>
         </div>
       </div>
-    </motion.button>
+    </m.button>
   );
 }
 
 // ─── CartItem ─────────────────────────────────────────────────────────────────
 function CartItem({ item, onUpdateQty, onRemove, t, isArabic }) {
   return (
-    <motion.div
+    <m.div
       layout
       initial={{ opacity: 0, x: isArabic ? 20 : -20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -180,7 +180,7 @@ function CartItem({ item, onUpdateQty, onRemove, t, isArabic }) {
       >
         <X className="w-3 h-3" />
       </button>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -727,7 +727,7 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
       {/* ── Header ── */}
       <header className="h-16 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 bg-card/70 backdrop-blur-xl border-b border-border z-30">
         <div className="flex items-center gap-2 sm:gap-6 min-w-0">
-          <Link href="/admin" className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors shrink-0">
+          <Link href="/admin" aria-label={dict.adminDashboard} className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors shrink-0">
             <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center border border-border group-hover:bg-amber-500 group-hover:text-black transition-all">
               <ArrowLeft className="w-4 h-4" />
             </div>
@@ -876,23 +876,23 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
           <div className="flex-1 overflow-y-auto p-3 pb-24 sm:p-4 lg:pb-4 relative">
             <AnimatePresence mode="popLayout">
               {filteredProducts.length > 0 ? (
-                <motion.div 
+                <m.div 
                   layout
                   className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 sm:gap-3"
                 >
                   {filteredProducts.map(p => (
                     <ProductCard key={p.id} product={p} onAdd={addToCart} t={t} isArabic={isArabic} />
                   ))}
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div 
+                <m.div 
                   initial={{ opacity: 0 }} 
                   animate={{ opacity: 1 }} 
                   className="h-full flex flex-col items-center justify-center text-center text-muted-foreground opacity-40 select-none"
                 >
                   <Search className="w-16 h-16 mb-4" />
                   <p className="text-xl font-bold">{t.noProducts}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -937,13 +937,13 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
               <div className="relative">
                 <ShoppingCart className="w-5 h-5 text-accent-text" />
                 {cart.length > 0 && (
-                  <motion.span 
+                  <m.span 
                     initial={{ scale: 0 }} 
                     animate={{ scale: 1 }} 
                     className="absolute -top-2 -end-2 bg-foreground text-background text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-lg"
                   >
                     {itemCount}
-                  </motion.span>
+                  </m.span>
                 )}
               </div>
               <span className="text-sm font-black text-foreground">{t.cartTitle}</span>
@@ -1129,7 +1129,7 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
 
             {/* Cash Calculator */}
             {paymentMethod === 'CASH' && (
-              <motion.div 
+              <m.div 
                 initial={{ opacity: 0, height: 0 }} 
                 animate={{ opacity: 1, height: 'auto' }}
                 className="space-y-4 pt-4 border-t border-border"
@@ -1160,7 +1160,7 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
                     className={cn("w-10 h-10 transition-opacity", parseFloat(amountTendered) < total ? "text-red-500 opacity-100" : "opacity-0")} 
                   />
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
 

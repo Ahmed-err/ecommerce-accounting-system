@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/components/IntentLink";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
     ArrowLeft,
     ArrowRight,
@@ -49,11 +49,11 @@ export default function Hero() {
     return (
         <section className={`relative overflow-hidden bg-background pt-16 pb-24 ${isRTL ? 'font-arabic' : 'font-sans'}`}>
             {/* Animated Background Elements */}
-            <motion.div 
+            <m.div 
                 className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"
                 animate={pulseGlow}
             />
-            <motion.div 
+            <m.div 
                 className="absolute bottom-0 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"
                 animate={{
                     scale: [1, 1.03, 1],
@@ -66,7 +66,7 @@ export default function Hero() {
                     }
                 }}
             />
-            <motion.div 
+            <m.div 
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-amber-500/5 to-transparent rounded-full blur-3xl"
                 animate={{
                     scale: [1, 1.1, 1],
@@ -80,35 +80,35 @@ export default function Hero() {
             />
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <motion.div 
+                <m.div 
                     className="text-center max-w-4xl mx-auto"
                     variants={staggerContainer}
                     initial="initial"
                     animate="animate"
                 >
                     {/* Badge */}
-                    <motion.div 
+                    <m.div 
                         className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-full px-4 py-1.5 mb-8"
                         variants={fadeInUp}
                     >
-                        <motion.div
+                        <m.div
                             animate={{ rotate: 360 }}
                             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
                         >
                             <Zap className="h-4 w-4 text-accent-text" />
-                        </motion.div>
+                        </m.div>
                         <span className="text-accent-text text-sm font-medium">
                             {t.premiumSupplies}
                         </span>
-                    </motion.div>
+                    </m.div>
 
                     {/* Title */}
-                    <motion.h1 
+                    <m.h1 
                         className="text-4xl sm:text-5xl lg:text-7xl font-bold text-foreground mb-6 leading-tight"
                         variants={fadeInUp}
                     >
                         {t.heroTitle1}
-                        <motion.span 
+                        <m.span 
                             className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500"
                             animate={{
                                 backgroundPosition: ["0%", "100%", "0%"],
@@ -121,23 +121,23 @@ export default function Hero() {
                             style={{ backgroundSize: "200%" }}
                         >
                              {t.heroTitle2}
-                        </motion.span>
-                    </motion.h1>
+                        </m.span>
+                    </m.h1>
 
                     {/* Description */}
-                    <motion.p 
+                    <m.p 
                         className="text-lg sm:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
                         variants={fadeInUp}
                     >
                         {t.heroDesc}
-                    </motion.p>
+                    </m.p>
 
                     {/* CTA Buttons */}
-                    <motion.div 
+                    <m.div 
                         className="flex flex-col sm:flex-row items-center justify-center gap-4"
                         variants={fadeInUp}
                     >
-                        <motion.div
+                        <m.div
                             whileHover={{ scale: 1.02, y: -2 }}
                             whileTap={{ scale: 0.98 }}
                         >
@@ -152,8 +152,8 @@ export default function Hero() {
                                     <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                                 )}
                             </Link>
-                        </motion.div>
-                        <motion.div
+                        </m.div>
+                        <m.div
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                         >
@@ -163,19 +163,19 @@ export default function Hero() {
                             >
                                 {t.contactSales}
                             </Link>
-                        </motion.div>
-                    </motion.div>
-                </motion.div>
+                        </m.div>
+                    </m.div>
+                </m.div>
 
                 {/* Stats Cards */}
-                <motion.div 
+                <m.div 
                     className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-20 max-w-3xl mx-auto"
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8, duration: 0.6 }}
                 >
                     {stats.map((item, index) => (
-                        <motion.div
+                        <m.div
                             key={item.title}
                             className="flex items-center gap-4 bg-card/80 border border-border rounded-xl p-4 backdrop-blur-sm"
                             initial={{ opacity: 0, y: 30 }}
@@ -187,7 +187,7 @@ export default function Hero() {
                                 transition: { duration: 0.2 }
                             }}
                         >
-                            <motion.div 
+                            <m.div 
                                 className="bg-amber-500/10 p-3 rounded-lg"
                                 animate={{ 
                                     boxShadow: [
@@ -199,14 +199,14 @@ export default function Hero() {
                                 transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
                             >
                                 <item.icon className="h-6 w-6 text-accent-text" />
-                            </motion.div>
+                            </m.div>
                             <div className={isRTL ? 'text-right' : 'text-left'}>
                                 <h3 className="text-foreground font-semibold">{item.title}</h3>
                                 <p className="text-muted-foreground text-sm">{item.desc}</p>
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

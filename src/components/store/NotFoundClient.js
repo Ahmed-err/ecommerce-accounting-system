@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "@/components/IntentLink";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage, useT } from "@/context/LanguageContext";
@@ -42,9 +42,9 @@ export default function NotFoundClient() {
   return (
     <div className="bg-background">
       <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-20 text-center">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+        <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
           <BoltIllustration className="mx-auto opacity-90" />
-        </motion.div>
+        </m.div>
         <h1 className="mt-6 text-3xl font-black text-foreground">{t.err404Title}</h1>
         <p className="mt-3 text-muted-foreground">{t.err404Desc}</p>
         <form onSubmit={onSearch} className="mt-8 flex w-full max-w-md gap-2">

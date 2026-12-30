@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useTransition, useRef, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ShoppingBag, Store, Monitor, RotateCcw, BarChart3,
   Search, Filter, ChevronLeft, ChevronRight, X, Plus,
@@ -120,7 +120,7 @@ function SourceBadge({ order, t }) {
 
 function KpiCard({ label, value, icon: Icon, color, sub, delay = 0 }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.3 }}
+    <m.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.3 }}
       className="bg-card border border-border rounded-xl p-4 flex items-center gap-4">
       <div className={`p-2.5 rounded-xl ${color.split(" ")[0]} shrink-0`}>
         <Icon className={`h-4 w-4 ${color.split(" ")[1]}`} />
@@ -130,7 +130,7 @@ function KpiCard({ label, value, icon: Icon, color, sub, delay = 0 }) {
         <p className="text-xl font-bold text-foreground tabular-nums">{value}</p>
         {sub && <p className="text-[10px] text-muted-foreground mt-0.5">{sub}</p>}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -181,7 +181,7 @@ function OrderDetailSheet({ order, open, onClose, onStatusChange, t, lang, isRTL
   return (
     <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-4">
       <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <motion.div
+      <m.div
         initial={{ x: isRTL ? -320 : 320, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         exit={{ x: isRTL ? -320 : 320, opacity: 0 }}
@@ -310,7 +310,7 @@ function OrderDetailSheet({ order, open, onClose, onStatusChange, t, lang, isRTL
             </Link>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -363,7 +363,7 @@ function OrdersTable({ orders, total, page, onPageChange, onRowClick, isRTL, t, 
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto md:block">
+      <div tabIndex={0} className="hidden overflow-x-auto md:block">
         <table className={`w-full min-w-[700px] text-sm ${isRTL ? "text-right" : "text-left"}`}>
           <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
             <tr>
@@ -421,7 +421,7 @@ function OrdersTable({ orders, total, page, onPageChange, onRowClick, isRTL, t, 
                       <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground" onClick={() => onRowClick(order)}>
                         <Eye className="h-3.5 w-3.5" />
                       </Button>
-                      <Link href={`/orders/${order.id}/invoice`} target="_blank">
+                      <Link href={`/orders/${order.id}/invoice`} target="_blank" aria-label={t.accountDownloadInvoice}>
                         <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-accent-text">
                           <Printer className="h-3.5 w-3.5" />
                         </Button>
@@ -474,7 +474,7 @@ function FilterBar({ t, lang, isRTL, onSearch, onFilter, values, showSource = tr
           className={`${isRTL ? "pr-9" : "pl-9"} bg-background border-border text-foreground h-9`} />
       </div>
       <Select value={values.status || "all"} onValueChange={(v) => onFilter("status", v)}>
-        <SelectTrigger className="w-36 bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label={t.adminStatus} className="w-36 bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
         <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
           <SelectItem value="all">{lang === "ar" ? "كل الحالات" : "All Statuses"}</SelectItem>
           {["PENDING","PROCESSING","SHIPPED","DELIVERED","CANCELLED"].map((s) => (
@@ -484,7 +484,7 @@ function FilterBar({ t, lang, isRTL, onSearch, onFilter, values, showSource = tr
       </Select>
       {showSource && (
         <Select value={values.source || "all"} onValueChange={(v) => onFilter("source", v)}>
-          <SelectTrigger className="w-32 bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label={t.ordFilterSource} className="w-32 bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
           <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
             <SelectItem value="all">{lang === "ar" ? "الكل" : "All"}</SelectItem>
             <SelectItem value="store">{t.ordSourceStore}</SelectItem>
@@ -494,7 +494,7 @@ function FilterBar({ t, lang, isRTL, onSearch, onFilter, values, showSource = tr
       )}
       {showPayment && (
         <Select value={values.paymentMethod || "all"} onValueChange={(v) => onFilter("paymentMethod", v)}>
-          <SelectTrigger className="w-[10.5rem] bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}>
+          <SelectTrigger aria-label={t.ordFilterPayment} className="w-[10.5rem] bg-background border-border text-foreground h-9" dir={isRTL ? "rtl" : "ltr"}>
             <SelectValue placeholder={t.ordFilterPayment} />
           </SelectTrigger>
           <SelectContent className="bg-popover border-border text-popover-foreground max-h-64" dir={isRTL ? "rtl" : "ltr"}>
@@ -508,9 +508,9 @@ function FilterBar({ t, lang, isRTL, onSearch, onFilter, values, showSource = tr
         </Select>
       )}
       <div className="flex gap-2 items-center">
-        <Input type="date" value={values.dateFrom || ""} onChange={(e) => onFilter("dateFrom", e.target.value)} className="bg-background border-border text-foreground h-9 w-36" />
+        <Input type="date" aria-label={t.accFrom} value={values.dateFrom || ""} onChange={(e) => onFilter("dateFrom", e.target.value)} className="bg-background border-border text-foreground h-9 w-36" />
         <span className="text-muted-foreground text-xs">—</span>
-        <Input type="date" value={values.dateTo || ""} onChange={(e) => onFilter("dateTo", e.target.value)} className="bg-background border-border text-foreground h-9 w-36" />
+        <Input type="date" aria-label={t.accTo} value={values.dateTo || ""} onChange={(e) => onFilter("dateTo", e.target.value)} className="bg-background border-border text-foreground h-9 w-36" />
       </div>
     </div>
   );
@@ -926,12 +926,12 @@ function ReturnsTab({ data, t, lang, isRTL, canApproveReturns, canCreateReturns 
           )}
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.ordReturnReason}</label>
-            <Input value={form.reason} onChange={(e) => setForm((p) => ({ ...p, reason: e.target.value }))} className="bg-background border-border text-foreground" />
+            <Input aria-label={t.ordReturnReason} value={form.reason} onChange={(e) => setForm((p) => ({ ...p, reason: e.target.value }))} className="bg-background border-border text-foreground" />
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.ordRefundMethod}</label>
             <Select value={form.refundMethod} onValueChange={(v) => setForm((p) => ({ ...p, refundMethod: v }))}>
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t.ordRefundMethod} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectItem value="CASH">{lang === "ar" ? "نقداً" : "Cash"}</SelectItem>
                 <SelectItem value="BANK_TRANSFER">{lang === "ar" ? "تحويل بنكي" : "Bank Transfer"}</SelectItem>
@@ -1023,7 +1023,7 @@ function ReportsTab({ data, t, lang, isRTL }) {
       {topCustomers.length > 0 && (
         <div className="bg-card border border-border rounded-xl p-5">
           <h3 className="text-sm font-semibold text-foreground mb-4">{t.ordReportTopCust}</h3>
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className={`w-full text-sm ${isRTL ? "text-right" : "text-left"}`}>
               <thead className="text-xs text-muted-foreground border-b border-border">
                 <tr>
@@ -1103,7 +1103,7 @@ export default function OrdersModuleClient({ initialData, initialTab, initialLis
 
   return (
     <div className={`space-y-6 ${isRTL ? "text-right" : "text-left"}`} dir={isRTL ? "rtl" : "ltr"}>
-      <div className="overflow-x-auto">
+      <div tabIndex={0} className="overflow-x-auto">
         <div className="flex gap-1 bg-card/60 border border-border rounded-xl p-1 w-fit min-w-full sm:min-w-0">
           {TABS_CONFIG.map(({ key, label, icon: Icon }) => (
             <button key={key} onClick={() => setTab(key)}
@@ -1115,7 +1115,7 @@ export default function OrdersModuleClient({ initialData, initialTab, initialLis
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={activeTab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <m.div key={activeTab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           {isPending && <div className="py-16 text-center text-muted-foreground animate-pulse">{lang === "ar" ? "جاري التحميل..." : "Loading..."}</div>}
           {!isPending && (
             <>
@@ -1126,7 +1126,7 @@ export default function OrdersModuleClient({ initialData, initialTab, initialLis
               {activeTab === "reports" && <ReportsTab data={currentData} t={t} lang={lang} isRTL={isRTL} />}
             </>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

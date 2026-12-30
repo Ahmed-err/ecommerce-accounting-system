@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useTransition, useRef, useMemo } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Users, Calendar, DollarSign, Clock, BarChart3, Shield, LayoutDashboard,
   Plus, Search, Edit, Trash2, Check, X, ChevronLeft, ChevronRight,
@@ -105,7 +105,7 @@ function Badge({ color, children }) {
 
 function KpiCard({ label, value, icon: Icon, color, delay = 0 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.35 }}
@@ -118,7 +118,7 @@ function KpiCard({ label, value, icon: Icon, color, delay = 0 }) {
         <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">{label}</p>
         <p className="text-2xl font-bold text-foreground mt-0.5 tabular-nums">{value}</p>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -417,7 +417,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColDate}</label>
-            <Input
+            <Input aria-label={t.empColDate}
               type="date"
               value={quickDate}
               onChange={(e) => setQuickDate(e.target.value)}
@@ -427,7 +427,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColCheckIn}</label>
-            <Input
+            <Input aria-label={t.empColCheckIn}
               type="time"
               value={quickCheckIn}
               onChange={(e) => setQuickCheckIn(e.target.value)}
@@ -437,7 +437,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColCheckOut}</label>
-            <Input
+            <Input aria-label={t.empColCheckOut}
               type="time"
               value={quickCheckOut}
               onChange={(e) => setQuickCheckOut(e.target.value)}
@@ -547,7 +547,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           {summaryByEmployee.length > 0 && (
             <div className="bg-card border border-border rounded-xl p-5">
               <h3 className="text-sm font-semibold text-foreground mb-4">{t.empMonthlySummary}</h3>
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className={`w-full text-xs ${isRTL ? "text-right" : "text-left"}`}>
                   <thead className="text-muted-foreground">
                     <tr>
@@ -584,7 +584,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColEmployee}</label>
             <Select value={form.userId} onValueChange={(v) => setForm((p) => ({ ...p, userId: v }))} disabled={!!editRec}>
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
+              <SelectTrigger aria-label={t.empColEmployee} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 {(staff || []).map((s) => <SelectItem key={s.id} value={s.id}>{s.firstName} {s.lastName}</SelectItem>)}
               </SelectContent>
@@ -592,16 +592,16 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColDate}</label>
-            <Input type="date" value={form.date} onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))} className="bg-background border-border text-foreground" disabled={!!editRec} />
+            <Input aria-label={t.empColDate} type="date" value={form.date} onChange={(e) => setForm((p) => ({ ...p, date: e.target.value }))} className="bg-background border-border text-foreground" disabled={!!editRec} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColCheckIn}</label>
-              <Input type="time" value={form.checkIn} onChange={(e) => setForm((p) => ({ ...p, checkIn: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColCheckIn} type="time" value={form.checkIn} onChange={(e) => setForm((p) => ({ ...p, checkIn: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColCheckOut}</label>
-              <Input type="time" value={form.checkOut} onChange={(e) => setForm((p) => ({ ...p, checkOut: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColCheckOut} type="time" value={form.checkOut} onChange={(e) => setForm((p) => ({ ...p, checkOut: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
           </div>
           <div>
@@ -616,7 +616,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
                 }))
               }
             >
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t.empColStatus} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 {["PRESENT","ABSENT","LATE","HALF_DAY","HOLIDAY"].map((s) => (
                   <SelectItem key={s} value={s}>{t[`empStatus${s.charAt(0)+s.slice(1).toLowerCase().replace(/_([a-z])/g, (_,c) => c.toUpperCase())}`] || s}</SelectItem>
@@ -626,7 +626,7 @@ function AttendanceTab({ data, t, lang, isRTL, staff }) {
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColNotes}</label>
-            <Input value={form.notes} onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))} className="bg-background border-border text-foreground" />
+            <Input aria-label={t.empColNotes} value={form.notes} onChange={(e) => setForm((p) => ({ ...p, notes: e.target.value }))} className="bg-background border-border text-foreground" />
           </div>
         </div>
         <div className="flex justify-end gap-2 mt-6">
@@ -802,7 +802,7 @@ function SalariesTab({ data, t, lang, isRTL, staff }) {
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColEmployee}</label>
             <Select value={form.userId} onValueChange={onSelectEmp}>
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
+              <SelectTrigger aria-label={t.empColEmployee} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 {(staff || []).map((s) => <SelectItem key={s.id} value={s.id}>{s.firstName} {s.lastName}</SelectItem>)}
               </SelectContent>
@@ -812,7 +812,7 @@ function SalariesTab({ data, t, lang, isRTL, staff }) {
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empSelectMonth}</label>
               <Select value={String(form.month)} onValueChange={(v) => setForm((p) => ({ ...p, month: Number(v) }))}>
-                <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={t.empSelectMonth} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                   {months.map((m, i) => <SelectItem key={i+1} value={String(i+1)}>{m}</SelectItem>)}
                 </SelectContent>
@@ -820,7 +820,7 @@ function SalariesTab({ data, t, lang, isRTL, staff }) {
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empSelectYear}</label>
-              <Input type="number" value={form.year} onChange={(e) => setForm((p) => ({ ...p, year: Number(e.target.value) }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empSelectYear} type="number" value={form.year} onChange={(e) => setForm((p) => ({ ...p, year: Number(e.target.value) }))} className="bg-background border-border text-foreground" />
             </div>
           </div>
           <div>
@@ -830,11 +830,11 @@ function SalariesTab({ data, t, lang, isRTL, staff }) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColBonuses}</label>
-              <Input type="number" value={form.bonuses} onChange={(e) => setForm((p) => ({ ...p, bonuses: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColBonuses} type="number" value={form.bonuses} onChange={(e) => setForm((p) => ({ ...p, bonuses: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColDeductions}</label>
-              <Input type="number" value={form.deductions} onChange={(e) => setForm((p) => ({ ...p, deductions: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColDeductions} type="number" value={form.deductions} onChange={(e) => setForm((p) => ({ ...p, deductions: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
           </div>
           <div className="bg-amber-500/10 rounded-lg p-3 flex justify-between items-center">
@@ -962,7 +962,7 @@ function LeavesTab({ data, t, lang, isRTL, staff }) {
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColEmployee}</label>
             <Select value={form.userId} onValueChange={(v) => setForm((p) => ({ ...p, userId: v }))}>
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
+              <SelectTrigger aria-label={t.empColEmployee} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue placeholder={t.empSelectEmployee} /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 {(staff || []).map((s) => <SelectItem key={s.id} value={s.id}>{s.firstName} {s.lastName}</SelectItem>)}
               </SelectContent>
@@ -971,7 +971,7 @@ function LeavesTab({ data, t, lang, isRTL, staff }) {
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColLeaveType}</label>
             <Select value={form.type} onValueChange={(v) => setForm((p) => ({ ...p, type: v }))}>
-              <SelectTrigger className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label={t.empColLeaveType} className="bg-background border-border text-foreground" dir={isRTL ? "rtl" : "ltr"}><SelectValue /></SelectTrigger>
               <SelectContent className="bg-popover border-border text-popover-foreground" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectItem value="ANNUAL">{t.empLeaveAnnual}</SelectItem>
                 <SelectItem value="SICK">{t.empLeaveSick}</SelectItem>
@@ -983,16 +983,16 @@ function LeavesTab({ data, t, lang, isRTL, staff }) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColLeaveFrom}</label>
-              <Input type="date" value={form.fromDate} onChange={(e) => setForm((p) => ({ ...p, fromDate: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColLeaveFrom} type="date" value={form.fromDate} onChange={(e) => setForm((p) => ({ ...p, fromDate: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
             <div>
               <label className="text-xs text-muted-foreground mb-1 block">{t.empColLeaveTo}</label>
-              <Input type="date" value={form.toDate} onChange={(e) => setForm((p) => ({ ...p, toDate: e.target.value }))} className="bg-background border-border text-foreground" />
+              <Input aria-label={t.empColLeaveTo} type="date" value={form.toDate} onChange={(e) => setForm((p) => ({ ...p, toDate: e.target.value }))} className="bg-background border-border text-foreground" />
             </div>
           </div>
           <div>
             <label className="text-xs text-muted-foreground mb-1 block">{t.empColLeaveReason}</label>
-            <Input value={form.reason} onChange={(e) => setForm((p) => ({ ...p, reason: e.target.value }))} className="bg-background border-border text-foreground" />
+            <Input aria-label={t.empColLeaveReason} value={form.reason} onChange={(e) => setForm((p) => ({ ...p, reason: e.target.value }))} className="bg-background border-border text-foreground" />
           </div>
         </div>
         <div className="flex justify-end gap-2 mt-6">
@@ -1045,7 +1045,7 @@ function ReportsTab({ data, t, lang, isRTL }) {
         <div className="px-5 py-4 border-b border-border">
           <h3 className="text-sm font-semibold text-foreground">{t.empMonthlySummary}</h3>
         </div>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className={`w-full text-sm ${isRTL ? "text-right" : "text-left"}`}>
             <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
               <tr>
@@ -1101,7 +1101,7 @@ function ReportsTab({ data, t, lang, isRTL }) {
             </div>
           ))}
         </div>
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className={`w-full text-sm ${isRTL ? "text-right" : "text-left"}`}>
             <thead className="bg-muted/60 text-xs uppercase text-muted-foreground">
               <tr>
@@ -1200,7 +1200,7 @@ export default function EmployeesModuleClient({ initialData, initialTab, initial
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={activeTab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <m.div key={activeTab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           {isPending && (
             <div className="py-12 text-center text-muted-foreground animate-pulse">{lang === "ar" ? "جاري التحميل..." : "Loading..."}</div>
           )}
@@ -1215,7 +1215,7 @@ export default function EmployeesModuleClient({ initialData, initialTab, initial
               {activeTab === "reports" && <ReportsTab data={currentData} t={t} lang={lang} isRTL={isRTL} />}
             </>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
     </div>

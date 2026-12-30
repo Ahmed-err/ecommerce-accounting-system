@@ -15,6 +15,7 @@ export async function generateMetadata() {
   return {
     title: `${t.catalogComparePage} | ${b.brandName}`,
     description: t.allProductsDesc,
+    robots: { index: false },
   };
 }
 

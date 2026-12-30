@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "@/components/IntentLink";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Phone, Mail, MessageCircle, MapPin, Clock, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,14 +69,14 @@ export default function ContactSupportShell({ store, faqs = [], defaultSubject }
         <span className="font-medium text-foreground">{t.contactBreadcrumb}</span>
       </nav>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         className="mx-auto mb-14 max-w-3xl text-center"
       >
         <h1 className="text-4xl font-black text-foreground sm:text-5xl">{t.contactSalesTitle}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{t.contactSalesDesc}</p>
-      </motion.div>
+      </m.div>
 
       <div className="reveal-flip mb-16 grid gap-6 md:grid-cols-3">
         {[
@@ -111,7 +111,7 @@ export default function ContactSupportShell({ store, faqs = [], defaultSubject }
             cta: t.contactCardWhatsapp,
           },
         ].map((c, i) => (
-          <motion.div
+          <m.div
             key={c.label}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ export default function ContactSupportShell({ store, faqs = [], defaultSubject }
                 {t.contactChannelUnavailable}
               </Button>
             )}
-          </motion.div>
+          </m.div>
         ))}
       </div>
 

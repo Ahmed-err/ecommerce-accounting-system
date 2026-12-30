@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "@/components/IntentLink";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ShoppingCart, Heart, GitCompareArrows, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "./CartProvider";
@@ -195,7 +195,7 @@ export default function ProductCard({
           framer-motion's hover lift (animations win over inline transforms). */}
       <div className={cn("reveal min-h-0", homeShowcase ? "h-auto" : "h-full")}>
       <Tilt3D max={compactRail ? 0 : 5} className={cn("min-h-0 rounded-3xl", homeShowcase ? "h-auto" : "h-full", compactRail && "rounded-2xl")}>
-      <motion.div
+      <m.div
         className={cn(
           "group relative flex min-h-0 flex-col overflow-hidden rounded-3xl border border-foreground/5 bg-card transition-all duration-500 hover:border-amber-500/50 hover:shadow-2xl",
           // `h-full` relies on the parent having an explicit height. On the home featured grid
@@ -217,7 +217,7 @@ export default function ProductCard({
                 }
         }
       >
-        <motion.div
+        <m.div
           className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
@@ -234,6 +234,7 @@ export default function ProductCard({
           >
             <input
               type="checkbox"
+              aria-label={t.catalogCompare}
               checked={compared}
               onChange={handleToggleCompare}
               className="size-3.5 accent-amber-500"
@@ -440,7 +441,7 @@ export default function ProductCard({
           </div>
         </div>
         <span className="tilt3d-shine pointer-events-none absolute inset-0 z-30 rounded-[inherit]" aria-hidden="true" />
-      </motion.div>
+      </m.div>
       </Tilt3D>
       </div>
 

@@ -39,6 +39,7 @@
     "@types/pg": "^8.18.0",
     "@vercel/functions": "^3.13.0",
     "bcryptjs": "^3.0.3",
+    "bidi-js": "^1.0.3",
     "class-variance-authority": "^0.7.1",
     "cloudinary": "^2.9.0",
     "clsx": "^2.1.1",

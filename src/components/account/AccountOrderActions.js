@@ -211,7 +211,7 @@ export default function AccountOrderActions({ orderId, status, returnOpen, lines
             <div className="mt-4 space-y-4 overflow-y-auto max-h-[50vh] pe-1">
               <div className="space-y-2">
                 <label className="text-xs font-medium text-muted-foreground">{t.ordReturnReason}</label>
-                <textarea
+                <textarea aria-label={t.ordReturnReason}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   className="w-full min-h-[80px] rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -221,7 +221,7 @@ export default function AccountOrderActions({ orderId, status, returnOpen, lines
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-medium text-muted-foreground">{t.accountReturnRefundLabel}</label>
-                <select
+                <select aria-label={t.accountReturnRefundLabel}
                   value={refundMethod}
                   onChange={(e) => setRefundMethod(e.target.value)}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -271,7 +271,7 @@ export default function AccountOrderActions({ orderId, status, returnOpen, lines
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-medium text-muted-foreground">{t.ordReturnNote}</label>
-                <textarea
+                <textarea aria-label={t.ordReturnNote}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full min-h-[60px] rounded-md border border-input bg-background px-3 py-2 text-sm"

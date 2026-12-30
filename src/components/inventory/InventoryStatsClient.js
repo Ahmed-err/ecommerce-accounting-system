@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Package,
   AlertTriangle,
@@ -87,7 +87,7 @@ export default function InventoryStatsClient({
     >
       {stats.map((stat, i) => {
         const Inner = (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: i * 0.05 }}
@@ -118,7 +118,7 @@ export default function InventoryStatsClient({
                 {stat.value}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         );
 
         return stat.href ? (

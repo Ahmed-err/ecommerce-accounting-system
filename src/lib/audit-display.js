@@ -172,11 +172,11 @@ function buildSubtitle(action, o, isAr) {
     case "CREATE_TRANSACTION": {
       const amt = numish(o.amount);
       const type = o.type ? String(o.type) : "";
-      return joinFields([type, amt != null ? amt.toLocaleString(isAr ? "ar-SD" : "en-US") : "", o.transactionId ? orderRef(o.transactionId) : ""], isAr);
+      return joinFields([type, amt != null ? amt.toLocaleString(isAr ? "ar-SD-u-nu-latn" : "en-US") : "", o.transactionId ? orderRef(o.transactionId) : ""], isAr);
     }
     case "UPDATE_TRANSACTION": {
       const amt = numish(o.amount);
-      return joinFields([amt != null ? amt.toLocaleString(isAr ? "ar-SD" : "en-US") : "", o.transactionId ? orderRef(o.transactionId) : ""], isAr);
+      return joinFields([amt != null ? amt.toLocaleString(isAr ? "ar-SD-u-nu-latn" : "en-US") : "", o.transactionId ? orderRef(o.transactionId) : ""], isAr);
     }
     case "DELETE_TRANSACTION":
       return o.transactionId ? orderRef(o.transactionId) : "";

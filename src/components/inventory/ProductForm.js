@@ -300,7 +300,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryProductName}</label>
-                <Input
+                <Input aria-label={t.inventoryProductName}
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
@@ -310,11 +310,11 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryNameEn}</label>
-                <Input name="nameEn" value={formData.nameEn} onChange={handleChange} className="bg-background border-border" />
+                <Input aria-label={t.inventoryNameEn} name="nameEn" value={formData.nameEn} onChange={handleChange} className="bg-background border-border" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryNameAr}</label>
-                <Input name="nameAr" value={formData.nameAr} onChange={handleChange} className="bg-background border-border" />
+                <Input aria-label={t.inventoryNameAr} name="nameAr" value={formData.nameAr} onChange={handleChange} className="bg-background border-border" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="product-brand" className="text-sm font-medium">{t.inventoryBrand}</label>
@@ -324,7 +324,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                 <div className="flex flex-wrap items-end gap-2">
                   <div className="min-w-0 flex-1 space-y-2">
                     <label className="text-sm font-medium">{t.inventorySkuModel}</label>
-                    <Input name="sku" value={formData.sku} onChange={handleChange} required className="bg-background border-border font-mono text-sm" />
+                    <Input aria-label={t.inventorySkuModel} name="sku" value={formData.sku} onChange={handleChange} required className="bg-background border-border font-mono text-sm" />
                   </div>
                   <Button type="button" variant="outline" className="border-border text-foreground" onClick={handleGenSku}>
                     {t.inventoryGenSku}
@@ -333,11 +333,11 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryColBarcode}</label>
-                <Input name="barcode" value={formData.barcode} onChange={handleChange} className="bg-background border-border font-mono text-sm" />
+                <Input aria-label={t.inventoryColBarcode} name="barcode" value={formData.barcode} onChange={handleChange} className="bg-background border-border font-mono text-sm" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryColUnit}</label>
-                <Input name="unit" value={formData.unit} onChange={handleChange} className="bg-background border-border" />
+                <Input aria-label={t.inventoryColUnit} name="unit" value={formData.unit} onChange={handleChange} className="bg-background border-border" />
               </div>
             </div>
 
@@ -359,7 +359,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                   value={formData.categoryId?.toString() || ""}
                   onValueChange={(v) => setFormData((p) => ({ ...p, categoryId: v }))}
                 >
-                  <SelectTrigger className="w-full border-border bg-background text-foreground">
+                  <SelectTrigger aria-label={t.inventorySelectCategory} className="w-full border-border bg-background text-foreground">
                     <SelectValue placeholder={t.inventorySelectCategory} />
                   </SelectTrigger>
                   <SelectContent className="border-border bg-popover text-popover-foreground">
@@ -397,7 +397,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                     setFormData((p) => ({ ...p, supplierId: v === "none" ? "" : v }))
                   }
                 >
-                  <SelectTrigger className="w-full border-border bg-background text-foreground">
+                  <SelectTrigger aria-label={t.inventorySupplier} className="w-full border-border bg-background text-foreground">
                     <SelectValue placeholder={lang === "ar" ? "بدون مورد" : "None"} />
                   </SelectTrigger>
                   <SelectContent className="border-border bg-popover text-popover-foreground">
@@ -427,7 +427,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                     <label className="text-sm font-medium text-foreground">
                       {lang === "ar" ? "الاسم بالإنجليزية" : "English name"} <span className="text-red-500">*</span>
                     </label>
-                    <Input
+                    <Input aria-label={lang === "ar" ? "الاسم بالإنجليزية" : "English name"}
                       value={newCatName}
                       onChange={(e) => setNewCatName(e.target.value)}
                       placeholder="e.g. Electronics"
@@ -441,7 +441,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                     <label className="text-sm font-medium text-foreground">
                       {lang === "ar" ? "الاسم بالعربية" : "Arabic name"}
                     </label>
-                    <Input
+                    <Input aria-label={lang === "ar" ? "الاسم بالعربية" : "Arabic name"}
                       value={newCatNameAr}
                       onChange={(e) => setNewCatNameAr(e.target.value)}
                       placeholder="مثال: إلكترونيات"
@@ -476,7 +476,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                     <label className="text-sm font-medium text-foreground">
                       {lang === "ar" ? "اسم المورد" : "Supplier name"} <span className="text-red-500">*</span>
                     </label>
-                    <Input
+                    <Input aria-label={lang === "ar" ? "اسم المورد" : "Supplier name"}
                       value={newSupName}
                       onChange={(e) => setNewSupName(e.target.value)}
                       placeholder={lang === "ar" ? "مثال: شركة الأمل للتوريد" : "e.g. Acme Supplies Co."}
@@ -511,7 +511,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
 
             <div className="space-y-2">
               <label className="text-sm font-medium">{t.accountingDesc}</label>
-              <textarea
+              <textarea aria-label={t.accountingDesc}
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
@@ -522,7 +522,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryDescEn}</label>
-                <textarea
+                <textarea aria-label={t.inventoryDescEn}
                   name="descriptionEn"
                   value={formData.descriptionEn}
                   onChange={handleChange}
@@ -532,7 +532,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryDescAr}</label>
-                <textarea
+                <textarea aria-label={t.inventoryDescAr}
                   name="descriptionAr"
                   value={formData.descriptionAr}
                   onChange={handleChange}
@@ -556,7 +556,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-amber-700 dark:text-amber-400">{t.inventoryPurchasePrice}</label>
-                <Input
+                <Input aria-label={t.inventoryPurchasePrice}
                   type="number"
                   step="0.01"
                   name="purchasePrice"
@@ -568,7 +568,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t.inventorySellingPrice}</label>
-                <Input
+                <Input aria-label={t.inventorySellingPrice}
                   type="number"
                   step="0.01"
                   name="sellingPrice"
@@ -580,7 +580,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryCurrentStock}</label>
-                <Input
+                <Input aria-label={t.inventoryCurrentStock}
                   type="number"
                   name="stock"
                   value={formData.stock}
@@ -591,7 +591,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryMinStockAlert}</label>
-                <Input
+                <Input aria-label={t.inventoryMinStockAlert}
                   type="number"
                   name="minStock"
                   value={formData.minStock}
@@ -629,7 +629,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                   value={formData.origin}
                   onValueChange={(v) => setFormData((p) => ({ ...p, origin: v }))}
                 >
-                  <SelectTrigger className="w-full border-border bg-background text-foreground">
+                  <SelectTrigger aria-label={t.inventoryOriginLabel} className="w-full border-border bg-background text-foreground">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="border-border bg-popover text-popover-foreground">
@@ -640,7 +640,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryCountryOfOrigin}</label>
-                <Input
+                <Input aria-label={t.inventoryCountryOfOrigin}
                   name="countryOfOrigin"
                   list="origin-country-list"
                   value={formData.countryOfOrigin}
@@ -656,7 +656,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">{t.inventoryLocalPrice}</label>
-                <Input
+                <Input aria-label={t.inventoryLocalPrice}
                   type="number"
                   step="0.01"
                   name="localPrice"
@@ -669,7 +669,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                 <>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t.inventoryImportedPrice}</label>
-                    <Input
+                    <Input aria-label={t.inventoryImportedPrice}
                       type="number"
                       step="0.01"
                       name="importedPrice"
@@ -680,7 +680,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">{t.inventoryImportTaxRate}</label>
-                    <Input
+                    <Input aria-label={t.inventoryImportTaxRate}
                       type="number"
                       step="0.01"
                       min="0"
@@ -693,7 +693,7 @@ export default function ProductForm({ isOpen, onClose, product, categories, supp
                   </div>
                   <div className="space-y-2 sm:col-span-2">
                     <label className="text-sm font-medium">{t.inventoryLandedCost}</label>
-                    <Input
+                    <Input aria-label={t.inventoryLandedCost}
                       readOnly
                       value={(
                         Number(formData.importedPrice || 0) *
