@@ -974,7 +974,7 @@ export default function POSClient({ initialProducts, initialPrinterSettings }) {
                   />
                 ))
               ) : (
-                <div className="h-64 flex flex-col items-center justify-center text-center opacity-10 grayscale py-20 pointer-events-none">
+                <div className="h-64 flex flex-col items-center justify-center text-center text-muted-foreground py-20 pointer-events-none">
                   <ShoppingCart className="w-20 h-20 mb-4" />
                   <p className="font-black text-sm">{t.cartEmpty}</p>
                 </div>

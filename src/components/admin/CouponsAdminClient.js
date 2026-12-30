@@ -310,10 +310,10 @@ export default function CouponsAdminClient({
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <Button type="button" variant="outline" size="icon" onClick={() => startEdit(row)} className="h-8 w-8 border-border text-foreground hover:bg-muted">
+                      <Button type="button" variant="outline" size="icon" onClick={() => startEdit(row)} className="h-8 w-8 border-border text-foreground hover:bg-muted" aria-label={t.edit}>
                         <Edit className="h-4 w-4" />
                       </Button>
-                      <Button type="button" variant="outline" size="icon" onClick={() => handleDelete(row.id)} className="h-8 w-8 border-red-500/40 text-red-700 hover:bg-red-500/10 dark:text-red-300">
+                      <Button type="button" variant="outline" size="icon" onClick={() => handleDelete(row.id)} className="h-8 w-8 border-red-500/40 text-red-700 hover:bg-red-500/10 dark:text-red-300" aria-label={t.delete}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
