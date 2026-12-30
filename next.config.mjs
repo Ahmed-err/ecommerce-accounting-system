@@ -57,7 +57,16 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: '/shop', destination: '/products', permanent: true }];
+    return [
+      // Vercel did this in its domain settings; sign-in cookies only work on one host.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'himmat.store' }],
+        destination: 'https://www.himmat.store/:path*',
+        permanent: true,
+      },
+      { source: '/shop', destination: '/products', permanent: true },
+    ];
   },
 };
 
